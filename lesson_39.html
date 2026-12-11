@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Persamaan Linear Satu Variabel</title>
+<meta name="claude:search" content="Interactive bilingual math lesson for Grade 8 on solving linear equations in one variable (persamaan linear satu variabel), Kurikulum Merdeka. Students move through timed lesson stages and five tasks, answering randomized multiple choice, checkbox, fill-in, true-false, sorting, matching and drag-and-drop questions with collapsible worked solutions. Indonesian text with a switchable English translation, KaTeX math and balance-scale illustrations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fb,#0e1424);--card:light-dark(#ffffff,#161f35);--ink:light-dark(#111827,#e8edf7);--mute:light-dark(#5b6576,#9aa6bd);--line:light-dark(#dfe5ee,#2a3552);--pri:light-dark(#1d4ed8,#7aa2ff);--pri2:light-dark(#e6edff,#1c2a52);--acc:light-dark(#f43f5e,#ff7a93);--ok:light-dark(#0f9d58,#4ade80);--okb:light-dark(#e7f7ee,#123524);--bad:light-dark(#d93025,#ff8a80);--badb:light-dark(#fdecea,#3a1717);--warn:light-dark(#fff4d6,#3a2f12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+.t-en{display:block;font-size:.86em;font-style:italic;color:var(--mute);margin-top:1px}
+.t-en-i{font-style:italic;color:var(--mute);font-weight:400}
+body.no-en .t-en,body.no-en .t-en-i{display:none}
+.bi{display:inline-block}
+.katex{font-size:1.08em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--pri);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px clamp(12px,3vw,28px);flex-wrap:wrap}
+:root[data-theme=dark] header{background:#13224d}
+.brand b{display:block;font-size:13px;letter-spacing:.02em;opacity:.85;font-weight:700}
+.brand h1{margin:2px 0 0;font-size:clamp(19px,2.6vw,26px);line-height:1.15;font-weight:800}
+.brand .sub{font-size:14px;opacity:.85;font-style:italic}
+body.no-en .brand .sub{display:none}
+.hbtns{display:flex;gap:8px;flex-wrap:wrap}
+.hbtn{background:#fff;color:#1d4ed8;border:0;border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px;min-height:44px}
+.hbtn.ghost{background:transparent;color:#fff;border:2px solid #ffffff99}
+.hbtn:focus-visible,.btn:focus-visible,nav button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+<header>
+  <div class="brand">
+    <b>Math Tutoring by Deni</b>
+    <h1>Topik: Menyelesaikan Persamaan Linear Satu Variabel</h1>
+    <div class="sub">Topic: Solving Linear Equations in One Variable</div>
+  </div>
+  <div class="hbtns">
+    <button class="hbtn ghost" id="enBtn" aria-pressed="true">🌐 English: ON</button>
+    <button class="hbtn" id="rulesBtn">📋 Class rules</button>
+  </div>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:20px;max-width:1400px;margin:0 auto;padding:20px clamp(10px,2.5vw,24px) 60px}
+nav{position:sticky;top:96px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;max-height:calc(100vh - 110px);overflow:auto}
+nav .grp{font-size:12px;font-weight:800;color:var(--mute);padding:8px 10px 4px;text-transform:none}
+nav button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:9px 10px;color:var(--ink);min-height:44px}
+nav button:hover{background:var(--pri2)}
+nav button.on{background:var(--pri);color:#fff}
+nav button.on .t-en,nav button.on .tm{color:#dbe5ff}
+nav .ic{font-size:18px;line-height:1.3}
+nav .lb{flex:1;font-weight:700;font-size:14px;line-height:1.3}
+nav .lb .t-en{font-weight:500;font-size:12px}
+nav .tm{display:block;font-size:11.5px;color:var(--mute);font-weight:600}
+nav .prog{font-size:11px;font-weight:800;background:var(--pri2);color:var(--pri);border-radius:999px;padding:2px 7px;white-space:nowrap}
+nav button.on .prog{background:#ffffff33;color:#fff}
+nav .prog.full{background:var(--ok);color:#fff}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}nav{position:static;max-height:none;display:flex;overflow-x:auto;gap:6px}nav .grp{display:none}nav button{flex:none;width:auto;max-width:230px}}
+</style>
+<div class="wrap">
+<nav id="nav" aria-label="Bagian pelajaran"></nav>
+
+<style>
+main{min-height:60vh}
+.sec-head{background:var(--pri);color:#fff;border-radius:18px;padding:22px clamp(16px,3vw,30px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;margin-bottom:18px}
+:root[data-theme=dark] .sec-head{background:#1a2f66}
+.sec-head .time{display:inline-block;background:#fff;color:#1d4ed8;font-weight:800;font-size:13px;border-radius:999px;padding:3px 12px}
+.sec-head h2{margin:8px 0 0;font-size:clamp(24px,3.4vw,36px);line-height:1.1}
+.sec-head h2 .t-en{color:#dbe5ff;font-size:.55em;font-weight:600}
+.sec-head .big{font-size:clamp(44px,7vw,72px);line-height:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.6vw,28px);margin-bottom:18px}
+.card h3{font-size:21px;margin:22px 0 8px;line-height:1.25;color:var(--pri)}
+.card h3:first-child{margin-top:0}
+.card h4{font-size:17px;margin:18px 0 6px}
+.para{margin:8px 0}
+.para .bi{display:block}
+.form{border:2px solid var(--pri);background:var(--pri2);border-radius:14px;padding:12px 16px;margin:12px 0}
+.form .ft{font-weight:800;font-size:14px;color:var(--pri)}
+.form .fm{overflow-x:auto;padding:4px 0}
+.example{border-left:5px solid var(--acc);background:light-dark(#fff6f7,#2a1a22);border-radius:0 14px 14px 0;padding:12px 16px;margin:14px 0}
+.ex-title{font-weight:800;color:var(--acc)}
+.ex-prob{margin:6px 0 4px;font-weight:600}
+ol.steps{margin:8px 0;padding-left:22px}
+ol.steps li{margin:8px 0}
+ol.steps li .bi{display:block}
+.mathline{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.mathline .katex-display{margin:.35em 0;text-align:left}
+.mathline .katex-display>.katex{text-align:left}
+.tip{display:flex;gap:10px;background:var(--warn);border-radius:12px;padding:12px 14px;margin:12px 0}
+.tip .ti{font-size:22px;line-height:1.2}
+.tip .bi{display:block}
+ul.pts{padding-left:20px}ul.pts li{margin:7px 0}ul.pts li .bi{display:block}
+.fig{display:flex;justify-content:center;margin:12px 0;overflow-x:auto}
+.fig svg{max-width:100%;height:auto}
+.scene{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;background:var(--pri2);border-radius:14px;padding:14px;margin:12px 0;font-size:15px}
+.scene .em{font-size:34px;line-height:1}
+.scene .op{font-size:26px;font-weight:800;color:var(--pri)}
+.scene .tag{background:var(--card);border-radius:10px;padding:6px 10px;font-weight:700;text-align:center}
+.tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--pri2)}
+.tbl .bi{display:block}
+.scroll{overflow-x:auto}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}@media(max-width:600px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.flow .st{background:var(--card);border:2px solid var(--pri);border-radius:12px;padding:10px;font-size:14px;position:relative}
+.flow .st b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-size:13px;margin-bottom:4px}
+.flow .st .bi{display:block}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:10px 0}
+.kp div{background:var(--pri2);border-radius:12px;padding:12px}
+.kp div .bi{display:block}
+.kp .n{font-size:28px;font-weight:800;color:var(--pri);line-height:1}
+details.dx{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--card)}
+details.dx>summary{cursor:pointer;padding:12px 14px;font-weight:700;list-style:none;display:flex;gap:8px;align-items:flex-start}
+details.dx>summary::before{content:"▸";color:var(--pri);transition:transform .2s}
+details.dx[open]>summary::before{transform:rotate(90deg)}
+details.dx>div{padding:0 16px 14px}
+.exh{display:flex;align-items:center;gap:10px;margin:26px 0 12px}
+.exh h3{margin:0;font-size:22px}
+.exh .bi .t-en{font-size:.7em}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap}
+textarea{width:100%;font:16px/1.5 inherit;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink);min-height:70px}
+</style>
+<main id="main"></main>
+</div>
+
+<style>
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,2.4vw,22px);margin-bottom:16px}
+.q.solved{border-color:var(--ok);box-shadow:0 0 0 2px color-mix(in srgb,var(--ok) 30%,transparent)}
+.q-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.q-num{background:var(--acc);color:#fff;font-weight:800;border-radius:999px;padding:3px 12px;font-size:13px}
+.q-type{background:var(--pri2);color:var(--pri);font-weight:700;border-radius:999px;padding:3px 12px;font-size:12.5px}
+.q-text{font-weight:600;font-size:16.5px}
+.q-text .bi{display:block}
+.q-ins{font-size:13.5px;color:var(--mute);margin:6px 0 10px;display:flex;gap:6px;align-items:flex-start}
+.q-ins .bi{display:block}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:48px}
+.opt:hover{border-color:var(--pri)}
+.opt input{width:20px;height:20px;accent-color:var(--pri);flex:none}
+.opt .bi{display:block}
+.otx{flex:1}
+.ok{border-color:var(--ok)!important;background:var(--okb)!important}
+.bad{border-color:var(--bad)!important;background:var(--badb)!important}
+.tfrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.tfrow .bi{display:block}
+.tfb{display:flex;gap:6px}
+.tfb label{border:2px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:700;font-size:14px;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:4px}
+.tfb input{accent-color:var(--pri)}
+.tfb label:has(input:checked){border-color:var(--pri);background:var(--pri2)}
+.frow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.frow .bi{display:inline-block}
+.frow input{font:16px inherit;width:130px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.frow input:focus{outline:3px solid var(--pri);outline-offset:1px}
+.sortl{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.sortl li{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card);cursor:grab}
+.sortl li.drag{opacity:.4}
+.sortl .hd{color:var(--mute);font-size:18px}
+.sortl .tx{flex:1}
+.sortl .tx .bi{display:block}
+.sortl .mv{display:flex;flex-direction:column;gap:2px}
+.sortl .mv button{border:1px solid var(--line);background:var(--pri2);color:var(--pri);border-radius:6px;width:34px;height:24px;font-size:12px;padding:0}
+.pairg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:640px){.pairg{grid-template-columns:minmax(0,1fr)}}
+.pl,.pr{display:grid;gap:8px;align-content:start}
+.prow{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:8px 10px}
+.prow .tx{flex:1}.prow .tx .bi{display:block}
+.prow select{font:16px inherit;padding:8px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.rcard{display:flex;gap:10px;align-items:center;border:2px dashed var(--pri);border-radius:12px;padding:8px 10px;background:var(--pri2)}
+.rcard .lt{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pri);color:#fff;font-weight:800}
+.rcard .bi{display:block}
+.bank{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:2px dashed var(--line);border-radius:12px;margin-bottom:12px;background:var(--bg)}
+.chip{border:2px solid var(--pri);background:var(--card);border-radius:10px;padding:6px 12px;cursor:grab;user-select:none;min-height:40px;display:inline-flex;align-items:center}
+.chip.sel{background:var(--pri);color:#fff}
+.ddline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;font-size:17px}
+.ddline .bi{display:inline-block}
+.slot{display:inline-flex;align-items:center;justify-content:center;min-width:80px;min-height:42px;border:2px dashed var(--acc);border-radius:10px;padding:4px 10px;background:var(--card);cursor:pointer}
+.slot.over{background:var(--pri2)}
+.q-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{border:0;border-radius:999px;padding:10px 18px;font-weight:700;min-height:44px;background:var(--pri);color:#fff}
+.btn .t-en-i{color:#dbe5ff}
+.btn.sec{background:var(--pri2);color:var(--pri)}
+.btn.sec .t-en-i{color:var(--pri);opacity:.75}
+.fb{margin-top:10px;font-weight:700;border-radius:10px}
+.fb:not(:empty){padding:10px 12px}
+.fb.good{background:var(--okb);color:var(--ok)}
+.fb.no{background:var(--badb);color:var(--bad)}
+.fb.neu{background:var(--warn)}
+.fb .bi{display:block}
+details.sol,details.hint{margin-top:12px;border-radius:12px;border:1px solid var(--line)}
+details.sol>summary,details.hint>summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--pri);list-style:none}
+details.hint>summary{color:light-dark(#9a6700,#ffd36b)}
+details.sol>summary::before,details.hint>summary::before{content:"▸ "}
+details.sol[open]>summary::before,details.hint[open]>summary::before{content:"▾ "}
+.sol-body{padding:0 16px 12px}
+.ans{display:inline-block;background:var(--okb);color:var(--ok);font-weight:800;border-radius:8px;padding:4px 10px;margin-top:6px}
+.ans .bi{display:inline}
+</style>
+
+<style>
+.modal{position:fixed;inset:0;background:#0009;display:none;place-items:center;z-index:50;padding:16px}
+.modal.open{display:grid}
+.mbox{background:var(--card);color:var(--ink);border-radius:18px;max-width:520px;width:100%;padding:24px;position:relative}
+.mbox h2{margin:0 0 12px;font-size:24px;color:var(--pri)}
+.mbox ol{padding-left:0;list-style:none;margin:0;display:grid;gap:10px}
+.mbox li{display:flex;gap:12px;background:var(--pri2);border-radius:12px;padding:12px}
+.mbox li .em{font-size:26px}
+.mbox li .bi{display:block}
+.xclose{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--pri2);color:var(--pri);font-size:20px}
+</style>
+<div class="modal" id="rules" role="dialog" aria-modal="true" aria-labelledby="rulesT">
+  <div class="mbox">
+    <button class="xclose" id="rulesX" aria-label="Tutup">✕</button>
+    <h2 id="rulesT">📋 Class rules</h2>
+    <ol>
+      <li><span class="em">🗣️</span><span class="bi"><span class="t-id">Berbicara secara bergantian.</span><span class="t-en">Speak in turns.</span></span></li>
+      <li><span class="em">🙋</span><span class="bi"><span class="t-id">Meminta izin jika ingin meninggalkan kelas.</span><span class="t-en">Ask for permission if you want to leave the class.</span></span></li>
+      <li><span class="em">🎥</span><span class="bi"><span class="t-id">Menyalakan microphone dan camera jika diperlukan.</span><span class="t-en">Turn on your microphone and camera when needed.</span></span></li>
+    </ol>
+  </div>
+</div>
+
+<script>
+/* ---------- content helpers ---------- */
+function bi(x){if(x==null)return'';if(typeof x==='string')return x;return '<span class="bi"><span class="t-id">'+x[0]+'</span><span class="t-en">'+x[1]+'</span></span>';}
+function bin(x){return '<span class="t-id">'+x[0]+'</span><span class="t-en-i"> / '+x[1]+'</span>';}
+function H(a,b){return '<h3>'+bi([a,b])+'</h3>';}
+function H4(a,b){return '<h4>'+bi([a,b])+'</h4>';}
+function P(a,b){return '<div class="para">'+bi([a,b])+'</div>';}
+function UL(l){return '<ul class="pts">'+l.map(function(x){return '<li>'+bi(x)+'</li>';}).join('')+'</ul>';}
+function STEPS(l){return '<ol class="steps">'+l.map(function(s){return '<li>'+bi([s[0],s[1]])+(s[2]?'<div class="mathline">$$'+s[2]+'$$</div>':'')+'</li>';}).join('')+'</ol>';}
+function ANS(x){return '<div class="ans">✅ '+bi(x)+'</div>';}
+function SOL(steps,ans){return STEPS(steps)+(ans?ANS(ans):'');}
+function EXM(t,p,steps,ans){return '<div class="example"><div class="ex-title">✏️ '+bi(t)+'</div><div class="ex-prob">'+bi(p)+'</div>'+STEPS(steps)+(ans?ANS(ans):'')+'</div>';}
+function FORM(t,m){return '<div class="form"><div class="ft">'+bi(t)+'</div><div class="fm">$$'+m+'$$</div></div>';}
+function TIP(a,b,ic){return '<div class="tip"><span class="ti">'+(ic||'💡')+'</span>'+bi([a,b])+'</div>';}
+function DX(t,body,open){return '<details class="dx"'+(open?' open':'')+'><summary>'+bi(t)+'</summary><div>'+body+'</div></details>';}
+function FLOW(l){return '<div class="flow">'+l.map(function(s,i){return '<div class="st"><b>'+(i+1)+'</b>'+bi(s)+'</div>';}).join('')+'</div>';}
+function TABLE(head,rows){return '<div class="scroll"><table class="tbl"><thead><tr>'+head.map(function(h){return '<th>'+bi(h)+'</th>';}).join('')+'</tr></thead><tbody>'+rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+bi(c)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>';}
+function SCENE(parts){return '<div class="scene">'+parts.map(function(p){if(p.em)return '<span class="em">'+p.em+'</span>';if(p.op)return '<span class="op">'+p.op+'</span>';return '<span class="tag">'+bi(p.tag)+'</span>';}).join('')+'</div>';}
+
+/* ---------- SVG illustrations ---------- */
+function scaleSVG(L,R,cap){
+  var W=440,Hh=250,out='';
+  function side(cx,s){
+    var items=[];for(var i=0;i<s.x;i++)items.push({x:1});(s.k||[]).forEach(function(v){items.push({k:v});});
+    var per=5,w=28,g=3,svg='';
+    items.forEach(function(it,i){var row=Math.floor(i/per),col=i%per,inRow=Math.min(per,items.length-row*per);
+      var tot=inRow*w+(inRow-1)*g,x=cx-tot/2+col*(w+g),y=122-w-row*(w+2);
+      if(it.x)svg+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+w+'" rx="5" fill="#4f6ef7" stroke="#1d3bb8"/><text x="'+(x+w/2)+'" y="'+(y+19)+'" text-anchor="middle" font-size="15" font-style="italic" font-weight="700" fill="#fff">x</text>';
+      else svg+='<path d="M'+(x+4)+' '+(y+w)+' L'+(x+7)+' '+(y+6)+' L'+(x+w-7)+' '+(y+6)+' L'+(x+w-4)+' '+(y+w)+' Z" fill="#f59e0b" stroke="#b45309"/><circle cx="'+(x+w/2)+'" cy="'+(y+4)+'" r="4" fill="none" stroke="#b45309" stroke-width="2"/><text x="'+(x+w/2)+'" y="'+(y+22)+'" text-anchor="middle" font-size="'+(String(it.k).length>2?10:12)+'" font-weight="800" fill="#3b2300">'+it.k+'</text>';
+    });return svg;}
+  out+='<svg viewBox="0 0 '+W+' '+Hh+'" width="'+W+'" role="img" aria-label="Timbangan seimbang">';
+  out+='<rect x="0" y="0" width="'+W+'" height="'+Hh+'" rx="14" fill="#eef3ff"/>';
+  out+='<path d="M190 225 L250 225 L220 180 Z" fill="#334155"/><rect x="216" y="60" width="8" height="125" fill="#475569"/>';
+  out+='<rect x="60" y="56" width="320" height="8" rx="4" fill="#334155"/><circle cx="220" cy="60" r="9" fill="#f43f5e"/>';
+  [110,330].forEach(function(cx){out+='<line x1="'+(cx)+'" y1="62" x2="'+(cx-78)+'" y2="122" stroke="#64748b" stroke-width="2"/><line x1="'+cx+'" y1="62" x2="'+(cx+78)+'" y2="122" stroke="#64748b" stroke-width="2"/><path d="M'+(cx-84)+' 122 Q'+cx+' 150 '+(cx+84)+' 122 Z" fill="#94a3b8" stroke="#475569"/>';});
+  out+=side(110,L)+side(330,R);
+  if(cap)out+='<text x="220" y="244" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">'+cap+'</text>';
+  return out+'</svg>';
+}
+function rectSVG(top,leftLab,note){
+  return '<svg viewBox="0 0 360 200" width="360" role="img" aria-label="Persegi panjang"><rect x="0" y="0" width="360" height="200" rx="14" fill="#eef3ff"/><rect x="70" y="45" width="220" height="110" fill="#c7d6ff" stroke="#1d4ed8" stroke-width="3"/><text x="180" y="35" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b" font-style="italic">'+top+'</text><text x="60" y="105" text-anchor="end" font-size="16" font-weight="700" fill="#1e293b" font-style="italic">'+leftLab+'</text><text x="180" y="108" text-anchor="middle" font-size="15" font-weight="800" fill="#1d4ed8">'+(note||'')+'</text></svg>';
+}
+function triSVG(a,b,c,note){
+  return '<svg viewBox="0 0 360 220" width="360" role="img" aria-label="Segitiga"><rect x="0" y="0" width="360" height="220" rx="14" fill="#fff1f3"/><path d="M60 180 L300 180 L200 40 Z" fill="#ffd1d9" stroke="#e11d48" stroke-width="3"/><text x="180" y="204" text-anchor="middle" font-size="16" font-weight="700" font-style="italic" fill="#1e293b">'+a+'</text><text x="108" y="104" text-anchor="middle" font-size="16" font-weight="700" font-style="italic" fill="#1e293b">'+b+'</text><text x="272" y="104" text-anchor="middle" font-size="16" font-weight="700" font-style="italic" fill="#1e293b">'+c+'</text><text x="190" y="150" text-anchor="middle" font-size="14" font-weight="800" fill="#be123c">'+(note||'')+'</text></svg>';
+}
+function sqTriSVG(){
+  return '<svg viewBox="0 0 400 200" width="400" role="img" aria-label="Persegi dan segitiga sama sisi"><rect x="0" y="0" width="400" height="200" rx="14" fill="#eef3ff"/><rect x="40" y="45" width="110" height="110" fill="#c7d6ff" stroke="#1d4ed8" stroke-width="3"/><text x="95" y="38" text-anchor="middle" font-size="16" font-style="italic" font-weight="700" fill="#1e293b">x</text><text x="95" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">Persegi / Square</text><path d="M220 155 L360 155 L290 34 Z" fill="#ffd1d9" stroke="#e11d48" stroke-width="3"/><text x="290" y="178" text-anchor="middle" font-size="16" font-style="italic" font-weight="700" fill="#1e293b">x + 2</text><text x="290" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#be123c">Segitiga sama sisi / Equilateral triangle</text></svg>';
+}
+function numlineSVG(){
+  var s='<svg viewBox="0 0 440 90" width="440" role="img" aria-label="Garis bilangan"><rect width="440" height="90" rx="12" fill="#eef3ff"/><line x1="20" y1="50" x2="420" y2="50" stroke="#334155" stroke-width="2"/>';
+  for(var v=-6;v<=6;v++){var x=220+v*31;s+='<line x1="'+x+'" y1="44" x2="'+x+'" y2="56" stroke="#334155"/><text x="'+x+'" y="74" text-anchor="middle" font-size="12" fill="#1e293b">'+v+'</text>';}
+  s+='<path d="M406 50 C 350 5, 270 5, 220 44" fill="none" stroke="#f43f5e" stroke-width="2.5" marker-end="url(#ah)"/><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#f43f5e"/></marker></defs><text x="320" y="18" font-size="12" font-weight="700" fill="#be123c">7 + (−7) = 0</text>';
+  return s+'</svg>';
+}
+</script>
+<script>
+const SECTIONS = [
+/* ======================= 1. WARM-UP ======================= */
+{ id:'warmup', time:'00:00 – 00:10', icon:'🔁', nav:['Pemanasan: Review Spiral','Spiral Review Warm-up'], title:['Pemanasan: Review Spiral','Spiral Review Warm-up'],
+explain:
+H('🧠 Empat Keterampilan Dasar Sebelum Memulai','🧠 Four Basic Skills Before We Start')+
+P(`Untuk menyelesaikan persamaan linear satu variabel (PLSV), kamu harus lancar dalam 4 keterampilan aljabar berikut. Keempatnya akan dipakai di <b>setiap</b> langkah penyelesaian nanti, jadi kita segarkan dulu ingatan kita.`,`To solve linear equations in one variable, you must be fluent in the following 4 algebra skills. All four will be used in <b>every</b> solving step later, so let us refresh our memory first.`)+
+`<div class="kp"><div><span class="n">A</span>`+bi(['Operasi bilangan bulat','Integer operations'])+`</div><div><span class="n">B</span>`+bi(['Menyederhanakan suku sejenis','Combining like terms'])+`</div><div><span class="n">C</span>`+bi(['Sifat distributif','The distributive property'])+`</div><div><span class="n">D</span>`+bi(['Substitusi nilai','Substituting values'])+`</div></div>`+
+H4('A. Operasi Bilangan Bulat','A. Integer Operations')+
+FORM(['Aturan tanda perkalian dan pembagian','Sign rules for multiplication and division'],`(+)\\times(+)=(+) \\qquad (-)\\times(-)=(+) \\qquad (+)\\times(-)=(-) \\qquad (-)\\times(+)=(-)`)+
+FORM(['Pengurangan sama dengan menambah lawan','Subtraction equals adding the opposite'],`a-b=a+(-b)`)+
+`<div class="fig">`+numlineSVG()+`</div>`+
+P(`Garis bilangan di atas menunjukkan $7+(-7)=0$: menambah bilangan negatif berarti bergerak ke kiri.`,`The number line above shows $7+(-7)=0$: adding a negative number means moving to the left.`)+
+EXM(['Contoh A','Example A'],['Hitung: (i) $-5-4$ (ii) $(-6)\\times(-3)$ (iii) $-7+12$','Compute: (i) $-5-4$ (ii) $(-6)\\times(-3)$ (iii) $-7+12$'],[
+ ['(i) Ubah pengurangan menjadi penjumlahan dengan lawan, lalu jumlahkan dua bilangan negatif.','(i) Change subtraction into adding the opposite, then add two negative numbers.',`-5-4=-5+(-4)=-9`],
+ ['(ii) Negatif dikali negatif hasilnya positif.','(ii) A negative times a negative is positive.',`(-6)\\times(-3)=+18`],
+ ['(iii) Tandanya berbeda: kurangkan nilai mutlaknya, lalu pakai tanda bilangan yang nilai mutlaknya lebih besar (12 positif).','(iii) The signs differ: subtract the absolute values, then use the sign of the number with the larger absolute value (12 is positive).',`-7+12=+(12-7)=5`]
+])+
+H4('B. Menyederhanakan Suku Sejenis','B. Combining Like Terms')+
+P(`<b>Suku sejenis</b> adalah suku yang variabel dan pangkatnya sama, misalnya $5x$ dan $-2x$. Konstanta seperti $3$ dan $7$ juga sejenis. Untuk menggabungkannya, cukup jumlahkan atau kurangkan <b>koefisiennya</b>; variabelnya tetap.`,`<b>Like terms</b> are terms with the same variable and power, for example $5x$ and $-2x$. Constants such as $3$ and $7$ are also like terms. To combine them, just add or subtract their <b>coefficients</b>; the variable stays the same.`)+
+FORM(['Menggabungkan suku sejenis','Combining like terms'],`ax+bx=(a+b)x`)+
+EXM(['Contoh B','Example B'],['Sederhanakan $5x+3-2x+7$.','Simplify $5x+3-2x+7$.'],[
+ ['Kelompokkan suku yang memuat $x$ dan suku konstanta. Bawa tanda di depan setiap suku.','Group the terms containing $x$ and the constant terms. Carry the sign in front of each term.',`(5x-2x)+(3+7)`],
+ ['Hitung koefisien $x$: $5-2=3$.','Compute the coefficient of $x$: $5-2=3$.',`5x-2x=3x`],
+ ['Hitung konstanta: $3+7=10$.','Compute the constants: $3+7=10$.',`3+7=10`],
+ ['Tulis hasil akhirnya.','Write the final result.',`5x+3-2x+7=3x+10`]
+])+
+H4('C. Sifat Distributif','C. The Distributive Property')+
+FORM(['Kalikan bilangan di luar kurung dengan SETIAP suku di dalam kurung','Multiply the number outside the brackets by EVERY term inside the brackets'],`a(b+c)=ab+ac \\qquad -a(b-c)=-ab+ac`)+
+EXM(['Contoh C','Example C'],['Jabarkan: (i) $3(2x-5)$ (ii) $-2(x-4)$ (iii) $-(x-6)$','Expand: (i) $3(2x-5)$ (ii) $-2(x-4)$ (iii) $-(x-6)$'],[
+ ['(i) Kalikan 3 dengan $2x$ dan dengan $-5$.','(i) Multiply 3 by $2x$ and by $-5$.',`3(2x-5)=3\\cdot 2x+3\\cdot(-5)=6x-15`],
+ ['(ii) Kalikan $-2$ dengan $x$ dan dengan $-4$. Ingat $(-2)\\times(-4)=+8$.','(ii) Multiply $-2$ by $x$ and by $-4$. Remember $(-2)\\times(-4)=+8$.',`-2(x-4)=(-2)\\cdot x+(-2)\\cdot(-4)=-2x+8`],
+ ['(iii) Tanda minus di depan kurung berarti dikali $-1$.','(iii) A minus sign in front of brackets means multiplying by $-1$.',`-(x-6)=(-1)\\cdot x+(-1)\\cdot(-6)=-x+6`]
+])+
+TIP(`<b>Kesalahan umum:</b> menulis $-2(x-4)=-2x-8$. Ingat, kalikan setiap suku dan perhatikan tandanya: $(-2)\\times(-4)=+8$.`,`<b>Common mistake:</b> writing $-2(x-4)=-2x-8$. Remember to multiply every term and watch the sign: $(-2)\\times(-4)=+8$.`,'⚠️')+
+H4('D. Substitusi','D. Substitution')+
+P(`<b>Substitusi</b> berarti mengganti variabel dengan suatu bilangan lalu menghitung hasilnya. Cara ini juga kita pakai untuk <b>memeriksa</b> jawaban persamaan.`,`<b>Substitution</b> means replacing the variable with a number and then computing the result. We also use this to <b>check</b> the answer of an equation.`)+
+EXM(['Contoh D','Example D'],['Tentukan nilai $4x-3$ untuk $x=5$, dan nilai $2(x+2)$ untuk $x=1$.','Find the value of $4x-3$ when $x=5$, and the value of $2(x+2)$ when $x=1$.'],[
+ ['Ganti $x$ dengan 5, kerjakan perkalian dulu, lalu pengurangan.','Replace $x$ with 5, do the multiplication first, then the subtraction.',`4x-3=4(5)-3=20-3=17`],
+ ['Ganti $x$ dengan 1, kerjakan yang di dalam kurung dulu.','Replace $x$ with 1, work inside the brackets first.',`2(x+2)=2(1+2)=2\\cdot 3=6`]
+]),
+ex:[
+{t:'mc', q:['Sederhanakan bentuk aljabar $7x-4+2x+9$.','Simplify the algebraic expression $7x-4+2x+9$.'],
+ opts:['$9x+5$','$9x-13$','$5x+5$','$9x+13$'],
+ sol:SOL([
+  ['Kelompokkan suku sejenis (lihat Contoh B).','Group like terms (see Example B).',`(7x+2x)+(-4+9)`],
+  ['Jumlahkan koefisien $x$.','Add the coefficients of $x$.',`7x+2x=9x`],
+  ['Jumlahkan konstanta: tanda berbeda, $9-4=5$, positif.','Add the constants: different signs, $9-4=5$, positive.',`-4+9=5`],
+  ['Gabungkan.','Combine.',`7x-4+2x+9=9x+5`]],['Jawaban: $9x+5$','Answer: $9x+5$'])},
+{t:'fill', q:['Jabarkan $-4(3x-2)$ menjadi bentuk $ax+b$. Isi koefisien $x$ dan konstantanya.','Expand $-4(3x-2)$ into the form $ax+b$. Fill in the coefficient of $x$ and the constant.'],
+ rows:[[['Koefisien $x$ ($a$) =','Coefficient of $x$ ($a$) ='],['-12']],[['Konstanta ($b$) =','Constant ($b$) ='],['8']]],
+ sol:SOL([
+  ['Kalikan $-4$ dengan suku pertama $3x$.','Multiply $-4$ by the first term $3x$.',`(-4)\\cdot 3x=-12x`],
+  ['Kalikan $-4$ dengan suku kedua $-2$. Negatif kali negatif = positif.','Multiply $-4$ by the second term $-2$. Negative times negative = positive.',`(-4)\\cdot(-2)=+8`],
+  ['Gabungkan hasilnya.','Combine the results.',`-4(3x-2)=-12x+8`]],['$a=-12$, $b=8$','$a=-12$, $b=8$'])},
+{t:'tf', q:['Tentukan benar atau salah setiap pernyataan berikut.','Decide whether each statement is true or false.'],
+ items:[['$(-8)\\times(-2)=16$',true],['$-3-6=3$',false],['$2(x+3)=2x+3$',false],['$8x-8x=0$',true]],
+ sol:SOL([
+  ['$(-8)\\times(-2)$: negatif kali negatif = positif, jadi 16. <b>Benar</b>.','$(-8)\\times(-2)$: negative times negative = positive, so 16. <b>True</b>.',`(-8)\\times(-2)=16`],
+  ['$-3-6=-3+(-6)=-9$, bukan 3. <b>Salah</b>.','$-3-6=-3+(-6)=-9$, not 3. <b>False</b>.',`-3-6=-9`],
+  ['Angka 2 harus dikalikan ke SEMUA suku di dalam kurung. <b>Salah</b>.','The 2 must multiply ALL terms inside the brackets. <b>False</b>.',`2(x+3)=2x+6`],
+  ['Koefisiennya $8-8=0$, jadi $0\\cdot x=0$. <b>Benar</b>.','The coefficient is $8-8=0$, so $0\\cdot x=0$. <b>True</b>.',`8x-8x=(8-8)x=0`]])},
+{t:'pair', q:['Pasangkan setiap bentuk aljabar dengan bentuk sederhananya.','Match each algebraic expression with its simplified form.'],
+ pairs:[['$3(x+2)$','$3x+6$'],['$5x-2x+1$','$3x+1$'],['$-(x-6)$','$-x+6$'],['$2x+4x-6$','$6x-6$'],['$4(x-1)+2$','$4x-2$']],
+ sol:SOL([
+  ['Distributif.','Distributive property.',`3(x+2)=3x+6`],
+  ['Suku sejenis: $5x-2x=3x$.','Like terms: $5x-2x=3x$.',`5x-2x+1=3x+1`],
+  ['Kalikan dengan $-1$.','Multiply by $-1$.',`-(x-6)=-x+6`],
+  ['Suku sejenis: $2x+4x=6x$.','Like terms: $2x+4x=6x$.',`2x+4x-6=6x-6`],
+  ['Distributif dulu, lalu gabungkan konstanta $-4+2=-2$.','Distribute first, then combine the constants $-4+2=-2$.',`4(x-1)+2=4x-4+2=4x-2`]])},
+{t:'cb', q:['Bentuk aljabar mana saja yang bernilai <b>10</b> jika $x=3$?','Which expressions have the value <b>10</b> when $x=3$?'],
+ opts:[['$4x-2$',true],['$2(x+2)$',true],['$19-3x$',true],['$5x-3$',false],['$x^2$',false],['$3x+3$',false]],
+ sol:SOL([
+  ['Substitusikan $x=3$ ke setiap bentuk (lihat Contoh D).','Substitute $x=3$ into each expression (see Example D).',`4(3)-2=10\\ \\checkmark \\qquad 2(3+2)=10\\ \\checkmark \\qquad 19-3(3)=10\\ \\checkmark`],
+  ['Tiga bentuk lainnya tidak bernilai 10.','The other three are not equal to 10.',`5(3)-3=12 \\qquad 3^2=9 \\qquad 3(3)+3=12`]],['Jawaban: $4x-2$, $2(x+2)$, $19-3x$','Answer: $4x-2$, $2(x+2)$, $19-3x$'])}
+]},
+
+/* ======================= 2. INTRODUCTION ======================= */
+{ id:'intro', time:'00:10 – 00:15', icon:'🌏', nav:['Pengenalan & Hubungan Dunia Nyata','Introduction & Real-World Connection'], title:['Pengenalan & Hubungan dengan Dunia Nyata','Introduction & Real-World Connection'],
+explain:
+H('📌 Apa itu Persamaan Linear Satu Variabel (PLSV)?','📌 What is a Linear Equation in One Variable?')+
+P(`<b>Persamaan</b> adalah kalimat matematika yang memuat tanda sama dengan ($=$). Sebuah persamaan disebut <b>linear satu variabel</b> jika hanya memiliki <b>satu variabel</b> dan pangkat tertinggi variabel itu adalah <b>1</b>.`,`An <b>equation</b> is a mathematical sentence containing an equals sign ($=$). An equation is called <b>linear in one variable</b> if it has only <b>one variable</b> and the highest power of that variable is <b>1</b>.`)+
+FORM(['Bentuk umum PLSV','General form of a linear equation in one variable'],`ax+b=c, \\qquad a\\neq 0`)+
+P(`$x$ adalah variabel, $a$ adalah koefisien, sedangkan $b$ dan $c$ adalah konstanta. Variabel boleh memakai huruf lain, misalnya $y$, $m$, atau $p$.`,`$x$ is the variable, $a$ is the coefficient, while $b$ and $c$ are constants. The variable may use other letters, such as $y$, $m$, or $p$.`)+
+TABLE([['Bentuk','Form'],['PLSV?','Linear equation in one variable?'],['Alasan','Reason']],[
+ ['$2x+5=11$',['✅ Ya','✅ Yes'],['Satu variabel, pangkat 1, ada tanda $=$','One variable, power 1, has an $=$ sign']],
+ ['$3y-7=2y+1$',['✅ Ya','✅ Yes'],['Variabel boleh ada di kedua ruas','The variable may appear on both sides']],
+ ['$\\frac{m}{4}=3$',['✅ Ya','✅ Yes'],['$\\frac{m}{4}=\\frac{1}{4}m$, pangkat 1','$\\frac{m}{4}=\\frac{1}{4}m$, power 1']],
+ ['$x^2+1=10$',['❌ Bukan','❌ No'],['Pangkat variabel 2','The variable has power 2']],
+ ['$2x+3y=12$',['❌ Bukan','❌ No'],['Ada dua variabel','There are two variables']],
+ ['$5x-2$',['❌ Bukan','❌ No'],['Tidak ada tanda $=$, ini bentuk aljabar','No $=$ sign, this is an expression']],
+ ['$4p+1>9$',['❌ Bukan','❌ No'],['Tanda $>$, ini pertidaksamaan','A $>$ sign, this is an inequality']]
+])+
+H('⚖️ Persamaan Seperti Timbangan Seimbang','⚖️ An Equation Is Like a Balanced Scale')+
+`<div class="fig">`+scaleSVG({x:1,k:[3]},{x:0,k:[7]},'x + 3 = 7')+`</div>`+
+P(`Ruas kiri dan ruas kanan selalu <b>sama berat</b>. Jika kita mengambil 3 dari piring kiri, kita juga harus mengambil 3 dari piring kanan agar tetap seimbang. Hasilnya: satu kotak $x$ seimbang dengan 4, jadi $x=4$.`,`The left side and the right side always <b>weigh the same</b>. If we take 3 off the left pan, we must also take 3 off the right pan to keep it balanced. The result: one box $x$ balances 4, so $x=4$.`)+
+STEPS([['Kurangi kedua ruas dengan 3.','Subtract 3 from both sides.',`x+3-3=7-3`],['Sederhanakan.','Simplify.',`x=4`]])+
+P(`Nilai $x$ yang membuat persamaan menjadi benar disebut <b>penyelesaian</b> atau <b>akar</b> persamaan. Kita selalu dapat <b>memeriksa</b> jawaban dengan substitusi: $4+3=7$ ✓.`,`The value of $x$ that makes the equation true is called the <b>solution</b> or <b>root</b> of the equation. We can always <b>check</b> the answer by substitution: $4+3=7$ ✓.`)+
+H('🛒 Hubungan dengan Kehidupan Sehari-hari','🛒 Connection to Everyday Life')+
+P(`Untuk mengubah cerita menjadi persamaan, ikuti tiga langkah: (1) tentukan hal yang belum diketahui sebagai variabel, (2) terjemahkan setiap kalimat ke simbol matematika, (3) tulis persamaannya dan selesaikan.`,`To turn a story into an equation, follow three steps: (1) choose the unknown quantity as the variable, (2) translate each sentence into math symbols, (3) write the equation and solve it.`)+
+SCENE([{em:'📒📒📒'},{op:'+'},{em:'🖊️'},{op:'='},{tag:['Rp20.000','Rp20,000']}])+
+EXM(['Contoh 1: Belanja buku tulis','Example 1: Buying notebooks'],['Sinta membeli 3 buku tulis yang harganya sama dan 1 pulpen seharga Rp5.000. Ia membayar Rp20.000 tanpa kembalian. Berapa harga satu buku tulis?','Sinta buys 3 notebooks of the same price and 1 pen costing Rp5,000. She pays Rp20,000 with no change. What is the price of one notebook?'],[
+ ['Misalkan harga satu buku tulis $= x$ rupiah.','Let the price of one notebook $= x$ rupiah.',``],
+ ['Terjemahkan: 3 buku ditambah 1 pulpen sama dengan total.','Translate: 3 notebooks plus 1 pen equals the total.',`3x+5.000=20.000`],
+ ['Kurangi kedua ruas dengan 5.000.','Subtract 5,000 from both sides.',`3x=15.000`],
+ ['Bagi kedua ruas dengan 3.','Divide both sides by 3.',`x=5.000`],
+ ['Periksa: $3(5.000)+5.000=20.000$ ✓','Check: $3(5.000)+5.000=20.000$ ✓',``]],['Harga satu buku tulis Rp5.000.','The price of one notebook is Rp5,000.'])+
+SCENE([{em:'🚕'},{tag:['Tarif awal Rp7.000','Starting fare Rp7,000']},{op:'+'},{tag:['Rp4.000 per km','Rp4,000 per km']},{op:'='},{tag:['Total Rp35.000','Total Rp35,000']}])+
+EXM(['Contoh 2: Ongkos taksi','Example 2: Taxi fare'],['Tarif taksi: Rp7.000 saat naik, ditambah Rp4.000 untuk setiap kilometer. Budi membayar Rp35.000. Berapa kilometer perjalanannya?','Taxi fare: Rp7,000 when you get in, plus Rp4,000 for every kilometre. Budi pays Rp35,000. How many kilometres was the trip?'],[
+ ['Misalkan jarak perjalanan $= x$ km.','Let the distance travelled $= x$ km.',``],
+ ['Tulis persamaannya.','Write the equation.',`7.000+4.000x=35.000`],
+ ['Kurangi kedua ruas dengan 7.000.','Subtract 7,000 from both sides.',`4.000x=28.000`],
+ ['Bagi kedua ruas dengan 4.000.','Divide both sides by 4,000.',`x=7`]],['Jarak perjalanan 7 km.','The trip was 7 km.'])+
+TIP(`Dalam rumus di atas, tanda titik pada 5.000 adalah pemisah ribuan (lima ribu), bukan tanda desimal.`,`In the formulas above, the dot in 5.000 is a thousands separator (five thousand), not a decimal point.`,'🔎'),
+ex:[
+{t:'cb', q:['Manakah yang merupakan persamaan linear satu variabel?','Which of these are linear equations in one variable?'],
+ opts:[['$2x+5=11$',true],['$3y-7=2y+1$',true],['$\\frac{m}{4}=3$',true],['$x^2+1=10$',false],['$2x+3y=12$',false],['$5x-2$',false],['$4p+1>9$',false]],
+ sol:SOL([
+  ['Periksa tiga syarat: ada tanda $=$, hanya satu variabel, pangkat variabel 1.','Check three conditions: there is an $=$ sign, only one variable, and the variable has power 1.',``],
+  ['$2x+5=11$, $3y-7=2y+1$, dan $\\frac{m}{4}=3$ memenuhi semua syarat.','$2x+5=11$, $3y-7=2y+1$, and $\\frac{m}{4}=3$ meet all conditions.',``],
+  ['$x^2+1=10$ berpangkat 2; $2x+3y=12$ punya dua variabel; $5x-2$ tidak punya tanda $=$; $4p+1>9$ adalah pertidaksamaan.','$x^2+1=10$ has power 2; $2x+3y=12$ has two variables; $5x-2$ has no $=$ sign; $4p+1>9$ is an inequality.',``]],['Jawaban: $2x+5=11$, $3y-7=2y+1$, $\\frac{m}{4}=3$','Answer: $2x+5=11$, $3y-7=2y+1$, $\\frac{m}{4}=3$'])},
+{t:'mc', q:['Rani membeli 4 pensil dengan harga $x$ rupiah per pensil dan 1 penghapus seharga Rp6.000. Total belanjanya Rp18.000. Persamaan yang tepat adalah …','Rani buys 4 pencils at $x$ rupiah each and 1 eraser costing Rp6,000. Her total is Rp18,000. The correct equation is …'],
+ opts:['$4x+6.000=18.000$','$4+6.000x=18.000$','$4x=18.000+6.000$','$x+4\\cdot 6.000=18.000$'],
+ sol:SOL([
+  ['Variabel: harga satu pensil $= x$. Maka harga 4 pensil $=4x$.','Variable: price of one pencil $= x$. So 4 pencils cost $4x$.',`4x`],
+  ['Tambahkan harga penghapus, lalu samakan dengan total (seperti Contoh 1).','Add the eraser price, then set it equal to the total (as in Example 1).',`4x+6.000=18.000`],
+  ['Bonus: selesaikan. $4x=12.000$, jadi $x=3.000$.','Bonus: solve it. $4x=12.000$, so $x=3.000$.',`x=3.000`]],['$4x+6.000=18.000$','$4x+6.000=18.000$'])},
+{t:'tf', q:['Tentukan benar atau salah.','Decide true or false.'],
+ items:[[['$x=3$ adalah penyelesaian dari $2x+4=10$.','$x=3$ is a solution of $2x+4=10$.'],true],[['$x=-2$ adalah penyelesaian dari $5-x=3$.','$x=-2$ is a solution of $5-x=3$.'],false],[['Penyelesaian $\\frac{a}{2}+1=4$ adalah $a=6$.','The solution of $\\frac{a}{2}+1=4$ is $a=6$.'],true],[['$7=x-1$ bukan PLSV karena variabelnya ada di ruas kanan.','$7=x-1$ is not a linear equation because the variable is on the right side.'],false]],
+ sol:SOL([
+  ['Substitusi $x=3$: ruas kiri $=10$ = ruas kanan. <b>Benar</b>.','Substitute $x=3$: left side $=10$ = right side. <b>True</b>.',`2(3)+4=10\\ \\checkmark`],
+  ['Substitusi $x=-2$: hasilnya 7, bukan 3. <b>Salah</b>.','Substitute $x=-2$: the result is 7, not 3. <b>False</b>.',`5-(-2)=5+2=7\\neq 3`],
+  ['Substitusi $a=6$. <b>Benar</b>.','Substitute $a=6$. <b>True</b>.',`\\frac{6}{2}+1=3+1=4\\ \\checkmark`],
+  ['Posisi variabel (kiri atau kanan) tidak berpengaruh. $7=x-1$ tetap PLSV, penyelesaiannya $x=8$. <b>Salah</b>.','The position of the variable (left or right) does not matter. $7=x-1$ is still linear, its solution is $x=8$. <b>False</b>.',`7=x-1 \\Rightarrow x=8`]])},
+{t:'dd', q:['🚕 Taksi lain: tarif awal Rp7.000 dan Rp4.000 per km. Total ongkos Rp35.000. Lengkapi model dan jawabannya.','🚕 Another taxi: starting fare Rp7,000 and Rp4,000 per km. The total fare is Rp35,000. Complete the model and the answer.'],
+ bank:['$7.000$','$4.000$','$35.000$','$7$','$11.000$','$28.000$','$9$'],
+ lines:[[0,'$+$',1,'$x\\;=$',2],['$x=$',3,['km','km']]],
+ ans:['$7.000$','$4.000$','$35.000$','$7$'],
+ sol:SOL([
+  ['Tarif awal dibayar sekali, jadi berupa konstanta: 7.000. Tarif per km dikalikan jarak $x$: $4.000x$.','The starting fare is paid once, so it is a constant: 7,000. The per-km fare is multiplied by the distance $x$: $4.000x$.',`7.000+4.000x=35.000`],
+  ['Kurangi kedua ruas dengan 7.000.','Subtract 7,000 from both sides.',`4.000x=28.000`],
+  ['Bagi kedua ruas dengan 4.000.','Divide both sides by 4,000.',`x=7`]],['$7.000+4.000x=35.000$, $x=7$ km','$7.000+4.000x=35.000$, $x=7$ km'])},
+{t:'pair', q:['Pasangkan kalimat dengan persamaannya ($x$ = bilangan yang dicari).','Match each sentence with its equation ($x$ = the unknown number).'],
+ pairs:[[['Sebuah bilangan ditambah 8 hasilnya 15.','A number plus 8 equals 15.'],'$x+8=15$'],[['Dua kali sebuah bilangan dikurangi 3 hasilnya 11.','Twice a number minus 3 equals 11.'],'$2x-3=11$'],[['Sepertiga sebuah bilangan sama dengan 5.','One third of a number equals 5.'],'$\\frac{x}{3}=5$'],[['Tiga kali (bilangan itu ditambah 2) sama dengan 21.','Three times (the number plus 2) equals 21.'],'$3(x+2)=21$'],[['Bilangan itu dikurangi 4 sama dengan dua kali bilangan itu.','The number minus 4 equals twice the number.'],'$x-4=2x$']],
+ sol:SOL([
+  ['"ditambah 8" → $+8$; "hasilnya" → $=$.','"plus 8" → $+8$; "equals" → $=$.',`x+8=15`],
+  ['"dua kali bilangan" → $2x$; "dikurangi 3" → $-3$.','"twice a number" → $2x$; "minus 3" → $-3$.',`2x-3=11`],
+  ['"sepertiga bilangan" → $\\frac{x}{3}$.','"one third of a number" → $\\frac{x}{3}$.',`\\frac{x}{3}=5`],
+  ['Kata "(bilangan ditambah 2)" dikelompokkan dalam kurung, lalu dikali 3.','"(the number plus 2)" is grouped in brackets, then multiplied by 3.',`3(x+2)=21`],
+  ['"dikurangi 4" → $x-4$; "dua kali bilangan itu" → $2x$.','"minus 4" → $x-4$; "twice the number" → $2x$.',`x-4=2x`]])}
+]},
+
+/* ======================= 3. REVIEW PRIOR KNOWLEDGE ======================= */
+{ id:'review', time:'00:15 – 00:20', icon:'🔙', nav:['Review Pengetahuan Prasyarat','Review of Prior Knowledge'], title:['Review Pengetahuan Prasyarat','Review of Prior Knowledge'],
+explain:
+H('🔄 Operasi Invers (Kebalikan)','🔄 Inverse (Opposite) Operations')+
+P(`Untuk "membebaskan" variabel, kita membatalkan operasi yang menempel padanya dengan <b>operasi kebalikannya</b>. Penjumlahan dibatalkan oleh pengurangan, perkalian dibatalkan oleh pembagian, dan sebaliknya.`,`To "free" the variable, we undo the operation attached to it with its <b>inverse operation</b>. Addition is undone by subtraction, multiplication is undone by division, and vice versa.`)+
+TABLE([['Operasi pada $x$','Operation on $x$'],['Operasi kebalikan (di KEDUA ruas)','Inverse operation (on BOTH sides)']],[
+ ['$x+a$',['kurangi $a$','subtract $a$']],['$x-a$',['tambah $a$','add $a$']],['$a\\cdot x$',['bagi dengan $a$','divide by $a$']],['$\\frac{x}{a}$',['kali dengan $a$','multiply by $a$']],['$-x$',['kali dengan $-1$','multiply by $-1$']]])+
+H('⚖️ Sifat-Sifat Kesamaan','⚖️ Properties of Equality')+
+P(`Persamaan tetap benar (setara/ekuivalen) jika kedua ruas dikenai operasi yang <b>sama</b>:`,`An equation stays true (equivalent) if <b>the same</b> operation is applied to both sides:`)+
+FORM(['Jika $a=b$, maka:','If $a=b$, then:'],`a+c=b+c \\qquad a-c=b-c \\qquad a\\cdot c=b\\cdot c \\qquad \\frac{a}{c}=\\frac{b}{c}\\ (c\\neq 0)`)+
+TIP(`Jangan pernah mengalikan kedua ruas dengan 0. Hasilnya selalu $0=0$ dan informasi tentang $x$ hilang. Pembagian dengan 0 juga tidak boleh.`,`Never multiply both sides by 0. The result is always $0=0$ and the information about $x$ is lost. Division by 0 is not allowed either.`,'⚠️')+
+H('✏️ Persamaan Satu Langkah','✏️ One-Step Equations')+
+EXM(['Contoh 1','Example 1'],['$x+9=4$','$x+9=4$'],[['Kurangi kedua ruas dengan 9.','Subtract 9 from both sides.',`x+9-9=4-9`],['Sederhanakan.','Simplify.',`x=-5`],['Periksa.','Check.',`-5+9=4\\ \\checkmark`]])+
+EXM(['Contoh 2','Example 2'],['$x-6=-2$','$x-6=-2$'],[['Tambah kedua ruas dengan 6.','Add 6 to both sides.',`x-6+6=-2+6`],['Sederhanakan.','Simplify.',`x=4`],['Periksa.','Check.',`4-6=-2\\ \\checkmark`]])+
+EXM(['Contoh 3','Example 3'],['$-3x=18$','$-3x=18$'],[['Bagi kedua ruas dengan $-3$ (koefisien $x$, termasuk tandanya).','Divide both sides by $-3$ (the coefficient of $x$, including its sign).',`\\frac{-3x}{-3}=\\frac{18}{-3}`],['Sederhanakan.','Simplify.',`x=-6`],['Periksa.','Check.',`-3(-6)=18\\ \\checkmark`]])+
+EXM(['Contoh 4','Example 4'],['$\\frac{x}{5}=-2$ dan $-x=7$','$\\frac{x}{5}=-2$ and $-x=7$'],[['Kalikan kedua ruas dengan 5.','Multiply both sides by 5.',`5\\cdot\\frac{x}{5}=5\\cdot(-2) \\Rightarrow x=-10`],['Untuk $-x=7$, kalikan kedua ruas dengan $-1$.','For $-x=7$, multiply both sides by $-1$.',`(-1)(-x)=(-1)(7) \\Rightarrow x=-7`]]),
+ex:[
+{t:'pair', q:['Pasangkan setiap persamaan dengan langkah pertama yang tepat untuk menyelesaikannya.','Match each equation with the correct first step to solve it.'],
+ pairs:[['$x+7=12$',['Kurangi kedua ruas dengan 7','Subtract 7 from both sides']],['$x-5=3$',['Tambah kedua ruas dengan 5','Add 5 to both sides']],['$4x=20$',['Bagi kedua ruas dengan 4','Divide both sides by 4']],['$\\frac{x}{3}=6$',['Kalikan kedua ruas dengan 3','Multiply both sides by 3']],['$-x=9$',['Kalikan kedua ruas dengan $-1$','Multiply both sides by $-1$']]],
+ sol:SOL([
+  ['Lihat tabel operasi kebalikan. $+7$ dibatalkan oleh $-7$.','Look at the inverse operations table. $+7$ is undone by $-7$.',`x+7=12 \\Rightarrow x=5`],
+  ['$-5$ dibatalkan oleh $+5$.','$-5$ is undone by $+5$.',`x-5=3 \\Rightarrow x=8`],
+  ['$\\times 4$ dibatalkan oleh $\\div 4$.','$\\times 4$ is undone by $\\div 4$.',`4x=20 \\Rightarrow x=5`],
+  ['$\\div 3$ dibatalkan oleh $\\times 3$.','$\\div 3$ is undone by $\\times 3$.',`\\frac{x}{3}=6 \\Rightarrow x=18`],
+  ['$-x$ artinya $-1\\cdot x$, dibatalkan dengan mengalikan $-1$.','$-x$ means $-1\\cdot x$, undone by multiplying by $-1$.',`-x=9 \\Rightarrow x=-9`]])},
+{t:'fill', q:['Selesaikan $x-8=-3$.','Solve $x-8=-3$.'],
+ rows:[['$x=$',['5']]],
+ sol:SOL([
+  ['Operasi pada $x$ adalah $-8$. Tambahkan 8 di kedua ruas (seperti Contoh 2).','The operation on $x$ is $-8$. Add 8 to both sides (as in Example 2).',`x-8+8=-3+8`],
+  ['Hitung $-3+8=5$.','Compute $-3+8=5$.',`x=5`],
+  ['Periksa.','Check.',`5-8=-3\\ \\checkmark`]],['$x=5$','$x=5$'])},
+{t:'mc', q:['Penyelesaian dari $-4x=28$ adalah …','The solution of $-4x=28$ is …'],
+ opts:['$x=-7$','$x=7$','$x=24$','$x=-32$'],
+ sol:SOL([
+  ['Bagi kedua ruas dengan koefisien $x$, yaitu $-4$ (seperti Contoh 3).','Divide both sides by the coefficient of $x$, which is $-4$ (as in Example 3).',`\\frac{-4x}{-4}=\\frac{28}{-4}`],
+  ['Positif dibagi negatif hasilnya negatif.','Positive divided by negative is negative.',`x=-7`],
+  ['Periksa.','Check.',`-4(-7)=28\\ \\checkmark`]],['$x=-7$','$x=-7$'])},
+{t:'sort', q:['Urutkan persamaan berikut berdasarkan <b>nilai penyelesaiannya</b>, dari yang <b>terkecil</b> (atas) sampai <b>terbesar</b> (bawah).','Sort the equations by the <b>value of their solution</b>, from <b>smallest</b> (top) to <b>largest</b> (bottom).'],
+ items:['$x+5=2$','$2x=-4$','$\\frac{x}{2}=0$','$x-1=0$','$-x=-6$'],
+ sol:SOL([
+  ['Selesaikan setiap persamaan dengan satu langkah.','Solve each equation with one step.',`x+5=2\\Rightarrow x=-3 \\qquad 2x=-4\\Rightarrow x=-2`],
+  ['','',`\\frac{x}{2}=0\\Rightarrow x=0 \\qquad x-1=0\\Rightarrow x=1 \\qquad -x=-6\\Rightarrow x=6`],
+  ['Urutkan dari kecil ke besar.','Order from smallest to largest.',`-3<-2<0<1<6`]])},
+{t:'tf', q:['Tentukan benar atau salah.','Decide true or false.'],
+ items:[[['Untuk menyelesaikan $x+4=10$, kita kurangi kedua ruas dengan 4.','To solve $x+4=10$, we subtract 4 from both sides.'],true],[['Mengalikan kedua ruas dengan 0 menghasilkan persamaan yang setara.','Multiplying both sides by 0 gives an equivalent equation.'],false],[['Dari $\\frac{x}{-2}=3$ diperoleh $x=-6$.','From $\\frac{x}{-2}=3$ we get $x=-6$.'],true],[['Dari $-x=5$ diperoleh $x=5$.','From $-x=5$ we get $x=5$.'],false]],
+ sol:SOL([
+  ['$+4$ dibatalkan oleh $-4$: $x=6$. <b>Benar</b>.','$+4$ is undone by $-4$: $x=6$. <b>True</b>.',`x+4-4=10-4`],
+  ['Dikali 0 menjadi $0=0$; nilai $x$ tidak bisa ditentukan. <b>Salah</b>.','Multiplying by 0 gives $0=0$; $x$ cannot be found. <b>False</b>.',``],
+  ['Kalikan kedua ruas dengan $-2$. <b>Benar</b>.','Multiply both sides by $-2$. <b>True</b>.',`x=3\\cdot(-2)=-6`],
+  ['Kalikan kedua ruas dengan $-1$, jadi $x=-5$. <b>Salah</b>.','Multiply both sides by $-1$, so $x=-5$. <b>False</b>.',`-x=5 \\Rightarrow x=-5`]])}
+]},
+
+/* ======================= 4. PROBLEM INTRODUCTION ======================= */
+{ id:'problem', time:'00:20 – 00:25', icon:'🧩', nav:['Pengenalan Masalah','Problem Introduction'], title:['Pengenalan Masalah','Problem Introduction'],
+explain:
+H('🗺️ Strategi Umum Menyelesaikan PLSV','🗺️ General Strategy for Solving Linear Equations')+
+P(`Persamaan di kelas 8 biasanya membutuhkan <b>beberapa langkah</b>. Gunakan urutan berikut. Lewati langkah yang tidak diperlukan.`,`Equations in grade 8 usually need <b>several steps</b>. Use the following order. Skip any step that is not needed.`)+
+FLOW([['Hilangkan kurung (sifat distributif).','Remove brackets (distributive property).'],['Hilangkan pecahan: kalikan SEMUA suku dengan KPK penyebut.','Clear fractions: multiply ALL terms by the LCM of the denominators.'],['Kumpulkan suku $x$ di satu ruas, konstanta di ruas lain.','Collect $x$-terms on one side and constants on the other.'],['Sederhanakan setiap ruas.','Simplify each side.'],['Bagi dengan koefisien $x$.','Divide by the coefficient of $x$.'],['Periksa dengan substitusi.','Check by substitution.']])+
+TIP(`"Memindahkan" suku ke ruas lain dengan tanda berlawanan sebenarnya adalah cara singkat dari menambah atau mengurangi kedua ruas dengan suku yang sama.`,`"Moving" a term to the other side with the opposite sign is really a shortcut for adding or subtracting the same term on both sides.`)+
+EXM(['Contoh: variabel di kedua ruas','Example: variable on both sides'],['Selesaikan $5x-7=2x+8$.','Solve $5x-7=2x+8$.'],[
+ ['Kurangi kedua ruas dengan $2x$ agar suku $x$ hanya di kiri.','Subtract $2x$ from both sides so the $x$-terms are only on the left.',`5x-2x-7=8 \\Rightarrow 3x-7=8`],
+ ['Tambah kedua ruas dengan 7.','Add 7 to both sides.',`3x=15`],
+ ['Bagi kedua ruas dengan 3.','Divide both sides by 3.',`x=5`],
+ ['Periksa: ruas kiri dan kanan sama.','Check: both sides are equal.',`5(5)-7=18,\\quad 2(5)+8=18\\ \\checkmark`]],['$x=5$','$x=5$'])+
+H('🚩 Dua Kasus Khusus','🚩 Two Special Cases')+
+TABLE([['Persamaan','Equation'],['Setelah disederhanakan','After simplifying'],['Kesimpulan','Conclusion']],[
+ ['$2x+3=2x+5$','$3=5$',['Pernyataan salah → <b>tidak ada penyelesaian</b>','False statement → <b>no solution</b>']],
+ ['$2(x+1)=2x+2$','$2=2$',['Selalu benar → <b>tak hingga banyak penyelesaian</b> (semua bilangan)','Always true → <b>infinitely many solutions</b> (every number)']]])+
+H('🧩 Masalah Utama Hari Ini','🧩 Today\'s Main Problem')+
+SCENE([{em:'👨'},{tag:['Ayah: 3 kali umur Dimas','Father: 3 times Dimas\'s age']},{em:'👦'},{tag:['12 tahun lagi: 2 kali','In 12 years: 2 times']}])+
+EXM(['Masalah umur','Age problem'],['Umur ayah sekarang 3 kali umur Dimas. Dua belas tahun lagi, umur ayah menjadi 2 kali umur Dimas. Berapa umur Dimas sekarang?','Father\'s age now is 3 times Dimas\'s age. In twelve years, father\'s age will be 2 times Dimas\'s age. How old is Dimas now?'],[
+ ['Misalkan umur Dimas sekarang $=x$ tahun, maka umur ayah $=3x$ tahun.','Let Dimas\'s age now $=x$ years, so father\'s age $=3x$ years.',``],
+ ['12 tahun lagi: Dimas $x+12$, ayah $3x+12$. Tulis persamaannya.','In 12 years: Dimas is $x+12$, father is $3x+12$. Write the equation.',`3x+12=2(x+12)`],
+ ['Hilangkan kurung.','Remove the brackets.',`3x+12=2x+24`],
+ ['Kumpulkan suku $x$ di kiri, konstanta di kanan.','Collect $x$-terms on the left, constants on the right.',`3x-2x=24-12`],
+ ['Sederhanakan.','Simplify.',`x=12`],
+ ['Periksa: sekarang Dimas 12, ayah 36. 12 tahun lagi: 24 dan 48, dan $48=2\\times 24$ ✓','Check: now Dimas is 12, father is 36. In 12 years: 24 and 48, and $48=2\\times 24$ ✓',``]],['Umur Dimas sekarang 12 tahun (ayah 36 tahun).','Dimas is 12 years old now (father is 36).']),
+ex:[
+{t:'sort', q:['Susun langkah penyelesaian $3(x-2)=x+8$ dari langkah pertama (atas) sampai terakhir (bawah).','Arrange the steps for solving $3(x-2)=x+8$ from the first step (top) to the last (bottom).'],
+ items:['$3x-6=x+8$','$3x-x=8+6$','$2x=14$','$x=7$',['Periksa: $3(7-2)=15$ dan $7+8=15$','Check: $3(7-2)=15$ and $7+8=15$']],
+ sol:SOL([
+  ['Langkah 1 strategi: hilangkan kurung.','Strategy step 1: remove the brackets.',`3(x-2)=3x-6 \\Rightarrow 3x-6=x+8`],
+  ['Kumpulkan suku $x$ di kiri dan konstanta di kanan (kurangi $x$, tambah 6).','Collect $x$-terms on the left and constants on the right (subtract $x$, add 6).',`3x-x=8+6`],
+  ['Sederhanakan.','Simplify.',`2x=14`],
+  ['Bagi dengan 2.','Divide by 2.',`x=7`],
+  ['Selalu tutup dengan pemeriksaan.','Always finish with a check.',`3(5)=15=7+8\\ \\checkmark`]])},
+{t:'mc', q:['Langkah pertama yang paling efisien untuk menyelesaikan $\\frac{x}{2}+\\frac{x}{3}=10$ adalah …','The most efficient first step to solve $\\frac{x}{2}+\\frac{x}{3}=10$ is …'],
+ opts:[['Mengalikan semua suku di kedua ruas dengan 6','Multiplying every term on both sides by 6'],['Mengalikan semua suku di kedua ruas dengan 5','Multiplying every term on both sides by 5'],['Mengurangi kedua ruas dengan 10','Subtracting 10 from both sides'],['Mengalikan $\\frac{x}{2}$ saja dengan 2','Multiplying only $\\frac{x}{2}$ by 2']],
+ sol:SOL([
+  ['Langkah 2 strategi: hilangkan pecahan dengan mengalikan SEMUA suku dengan KPK penyebut. KPK dari 2 dan 3 adalah 6.','Strategy step 2: clear fractions by multiplying ALL terms by the LCM of the denominators. The LCM of 2 and 3 is 6.',`6\\cdot\\frac{x}{2}+6\\cdot\\frac{x}{3}=6\\cdot 10`],
+  ['Hasilnya tanpa pecahan.','The result has no fractions.',`3x+2x=60 \\Rightarrow 5x=60 \\Rightarrow x=12`],
+  ['5 bukan kelipatan 2 maupun 3; mengalikan hanya satu suku membuat persamaan tidak seimbang.','5 is not a multiple of 2 or 3; multiplying only one term makes the equation unbalanced.',``]],['Kalikan semua suku dengan 6.','Multiply all terms by 6.'])},
+{t:'cb', q:['Persamaan mana saja yang penyelesaiannya $x=4$?','Which equations have the solution $x=4$?'],
+ opts:[['$5x-7=2x+5$',true],['$2(x+1)=10$',true],['$\\frac{x}{2}+3=5$',true],['$7-x=x-1$',true],['$3x+2=2x+5$',false],['$4x-1=3x+5$',false]],
+ sol:SOL([
+  ['Cara cepat: substitusikan $x=4$ ke kedua ruas.','Quick method: substitute $x=4$ into both sides.',``],
+  ['','',`5(4)-7=13,\\ 2(4)+5=13\\ \\checkmark \\qquad 2(4+1)=10\\ \\checkmark`],
+  ['','',`\\frac{4}{2}+3=5\\ \\checkmark \\qquad 7-4=3,\\ 4-1=3\\ \\checkmark`],
+  ['Dua yang lain tidak sama:','The other two are not equal:',`3(4)+2=14\\neq 2(4)+5=13 \\qquad 4(4)-1=15\\neq 3(4)+5=17`],
+  ['(Penyelesaian sebenarnya: $3x+2=2x+5\\Rightarrow x=3$ dan $4x-1=3x+5\\Rightarrow x=6$.)','(Their actual solutions: $3x+2=2x+5\\Rightarrow x=3$ and $4x-1=3x+5\\Rightarrow x=6$.)',``]])},
+{t:'tf', q:['Tentukan benar atau salah.','Decide true or false.'],
+ items:[[['$2x+3=2x+5$ tidak memiliki penyelesaian.','$2x+3=2x+5$ has no solution.'],true],[['$2(x+1)=2x+2$ memiliki tepat satu penyelesaian.','$2(x+1)=2x+2$ has exactly one solution.'],false],[['Pada $6x=2x+12$, mengurangi kedua ruas dengan $2x$ menghasilkan $4x=12$.','In $6x=2x+12$, subtracting $2x$ from both sides gives $4x=12$.'],true],[['Dari $-3x=12$ diperoleh $x=4$.','From $-3x=12$ we get $x=4$.'],false]],
+ sol:SOL([
+  ['Kurangi $2x$: $3=5$, pernyataan salah, jadi tidak ada penyelesaian. <b>Benar</b>.','Subtract $2x$: $3=5$, a false statement, so there is no solution. <b>True</b>.',`2x+3=2x+5 \\Rightarrow 3=5`],
+  ['Jabarkan: $2x+2=2x+2$ selalu benar, jadi tak hingga banyak penyelesaian. <b>Salah</b>.','Expand: $2x+2=2x+2$ is always true, so infinitely many solutions. <b>False</b>.',`2=2`],
+  ['$6x-2x=4x$. <b>Benar</b>.','$6x-2x=4x$. <b>True</b>.',`4x=12 \\Rightarrow x=3`],
+  ['Bagi dengan $-3$: $x=-4$. <b>Salah</b>.','Divide by $-3$: $x=-4$. <b>False</b>.',`x=\\frac{12}{-3}=-4`]])},
+{t:'fill', q:['👧👦 Umur kakak 4 tahun lebih tua daripada umur adik. Jumlah umur mereka 28 tahun. Tentukan umur masing-masing.','👧👦 The older sibling is 4 years older than the younger one. The sum of their ages is 28 years. Find each age.'],
+ rows:[[['Umur adik =','Younger sibling\'s age ='],['12'],['tahun','years']],[['Umur kakak =','Older sibling\'s age ='],['16'],['tahun','years']]],
+ sol:SOL([
+  ['Misalkan umur adik $=x$, maka umur kakak $=x+4$.','Let the younger sibling\'s age $=x$, so the older one is $x+4$.',``],
+  ['Jumlah umur sama dengan 28.','The sum of the ages equals 28.',`x+(x+4)=28`],
+  ['Gabungkan suku sejenis.','Combine like terms.',`2x+4=28`],
+  ['Kurangi 4, lalu bagi 2.','Subtract 4, then divide by 2.',`2x=24 \\Rightarrow x=12`],
+  ['Umur kakak $=12+4=16$. Periksa: $12+16=28$ ✓','Older sibling $=12+4=16$. Check: $12+16=28$ ✓',``]],['Adik 12 tahun, kakak 16 tahun.','Younger 12 years, older 16 years.'])}
+]},
+
+/* ======================= 5. GUIDED PRACTICE ======================= */
+{ id:'guided', time:'00:25 – 00:40', icon:'🤝', nav:['Latihan Terbimbing','Guided Practice'], title:['Latihan Terbimbing','Guided Practice'],
+explain:
+P(`Kita kerjakan bersama beberapa bentuk persamaan yang sering muncul. Perhatikan setiap langkah, karena latihan di bawah memakai cara yang sama persis.`,`Let us work through several common types of equations together. Pay attention to every step, because the exercises below use exactly the same methods.`)+
+H('1️⃣ Persamaan dengan Kurung','1️⃣ Equations with Brackets')+
+EXM(['Contoh 1','Example 1'],['Selesaikan $4(2x-1)-3(x+2)=5$.','Solve $4(2x-1)-3(x+2)=5$.'],[
+ ['Jabarkan setiap kurung. Hati-hati: $-3$ dikalikan ke $x$ DAN ke $+2$.','Expand each bracket. Careful: $-3$ multiplies $x$ AND $+2$.',`8x-4-3x-6=5`],
+ ['Gabungkan suku sejenis.','Combine like terms.',`5x-10=5`],
+ ['Tambah kedua ruas dengan 10.','Add 10 to both sides.',`5x=15`],
+ ['Bagi dengan 5.','Divide by 5.',`x=3`],
+ ['Periksa.','Check.',`4(5)-3(5)=20-15=5\\ \\checkmark`]],['$x=3$','$x=3$'])+
+H('2️⃣ Pecahan Sama dengan Pecahan','2️⃣ Fraction Equals Fraction')+
+P(`Jika bentuknya $\\frac{A}{p}=\\frac{B}{q}$, kalikan kedua ruas dengan KPK penyebut, atau gunakan <b>perkalian silang</b>: $q\\cdot A=p\\cdot B$. Selalu beri kurung pada pembilang!`,`If the form is $\\frac{A}{p}=\\frac{B}{q}$, multiply both sides by the LCM of the denominators, or use <b>cross multiplication</b>: $q\\cdot A=p\\cdot B$. Always put brackets around the numerators!`)+
+FORM(['Perkalian silang','Cross multiplication'],`\\frac{A}{p}=\\frac{B}{q} \\iff q\\cdot A=p\\cdot B`)+
+EXM(['Contoh 2','Example 2'],['Selesaikan $\\frac{2x-1}{3}=\\frac{x+4}{2}$.','Solve $\\frac{2x-1}{3}=\\frac{x+4}{2}$.'],[
+ ['Kali silang (pembilang diberi kurung).','Cross multiply (put brackets around the numerators).',`2(2x-1)=3(x+4)`],
+ ['Jabarkan.','Expand.',`4x-2=3x+12`],
+ ['Kumpulkan suku $x$ di kiri, konstanta di kanan.','Collect $x$-terms on the left, constants on the right.',`4x-3x=12+2`],
+ ['Sederhanakan.','Simplify.',`x=14`],
+ ['Periksa.','Check.',`\\frac{27}{3}=9,\\quad \\frac{18}{2}=9\\ \\checkmark`]],['$x=14$','$x=14$'])+
+H('3️⃣ Beberapa Pecahan (Kalikan dengan KPK)','3️⃣ Several Fractions (Multiply by the LCM)')+
+EXM(['Contoh 3','Example 3'],['Selesaikan $\\frac{x}{2}-\\frac{x-1}{3}=2$.','Solve $\\frac{x}{2}-\\frac{x-1}{3}=2$.'],[
+ ['KPK dari 2 dan 3 adalah 6. Kalikan SETIAP suku, termasuk 2 di ruas kanan.','The LCM of 2 and 3 is 6. Multiply EVERY term, including the 2 on the right side.',`6\\cdot\\frac{x}{2}-6\\cdot\\frac{x-1}{3}=6\\cdot 2`],
+ ['Sederhanakan. Pembilang $x-1$ tetap dalam kurung.','Simplify. The numerator $x-1$ stays in brackets.',`3x-2(x-1)=12`],
+ ['Jabarkan: $-2\\cdot(-1)=+2$.','Expand: $-2\\cdot(-1)=+2$.',`3x-2x+2=12`],
+ ['Sederhanakan dan selesaikan.','Simplify and solve.',`x+2=12 \\Rightarrow x=10`],
+ ['Periksa.','Check.',`\\frac{10}{2}-\\frac{9}{3}=5-3=2\\ \\checkmark`]],['$x=10$','$x=10$'])+
+H('4️⃣ Persamaan Desimal','4️⃣ Decimal Equations')+
+EXM(['Contoh 4','Example 4'],['Selesaikan $0{,}5x+1{,}2=0{,}3x+2$.','Solve $0{,}5x+1{,}2=0{,}3x+2$ (the comma is the decimal point).'],[
+ ['Semua desimal punya 1 angka di belakang koma, jadi kalikan semua suku dengan 10.','All decimals have 1 digit after the decimal point, so multiply every term by 10.',`5x+12=3x+20`],
+ ['Kumpulkan suku.','Collect terms.',`5x-3x=20-12 \\Rightarrow 2x=8`],
+ ['Bagi dengan 2.','Divide by 2.',`x=4`],
+ ['Periksa.','Check.',`0{,}5(4)+1{,}2=3{,}2,\\quad 0{,}3(4)+2=3{,}2\\ \\checkmark`]],['$x=4$','$x=4$'])+
+H('5️⃣ Soal Cerita Geometri dan Bilangan','5️⃣ Geometry and Number Word Problems')+
+`<div class="fig">`+rectSVG('(2x + 3) cm','(x − 1) cm','K = 40 cm')+`</div>`+
+EXM(['Contoh 5: Keliling persegi panjang','Example 5: Perimeter of a rectangle'],['Panjang sebuah persegi panjang $(2x+3)$ cm dan lebarnya $(x-1)$ cm. Kelilingnya 40 cm. Tentukan $x$, panjang, dan lebarnya.','A rectangle has length $(2x+3)$ cm and width $(x-1)$ cm. Its perimeter is 40 cm. Find $x$, the length, and the width.'],[
+ ['Gunakan rumus keliling persegi panjang.','Use the rectangle perimeter formula.',`K=2(p+l)`],
+ ['Substitusikan panjang dan lebar.','Substitute the length and width.',`2\\big((2x+3)+(x-1)\\big)=40`],
+ ['Sederhanakan isi kurung, lalu jabarkan.','Simplify inside the brackets, then expand.',`2(3x+2)=40 \\Rightarrow 6x+4=40`],
+ ['Selesaikan.','Solve.',`6x=36 \\Rightarrow x=6`],
+ ['Panjang $=2(6)+3=15$ cm, lebar $=6-1=5$ cm. Periksa: $2(15+5)=40$ ✓','Length $=2(6)+3=15$ cm, width $=6-1=5$ cm. Check: $2(15+5)=40$ ✓',``]],['$x=6$, panjang 15 cm, lebar 5 cm','$x=6$, length 15 cm, width 5 cm'])+
+EXM(['Contoh 6: Bilangan bulat berurutan','Example 6: Consecutive integers'],['Jumlah tiga bilangan bulat berurutan adalah 72. Tentukan bilangan-bilangan itu.','The sum of three consecutive integers is 72. Find the numbers.'],[
+ ['Misalkan bilangan terkecil $=n$. Bilangan berikutnya $n+1$ dan $n+2$.','Let the smallest number $=n$. The next ones are $n+1$ and $n+2$.',`n+(n+1)+(n+2)=72`],
+ ['Gabungkan suku sejenis.','Combine like terms.',`3n+3=72`],
+ ['Selesaikan.','Solve.',`3n=69 \\Rightarrow n=23`],
+ ['Periksa: $23+24+25=72$ ✓','Check: $23+24+25=72$ ✓',``]],['23, 24, 25','23, 24, 25']),
+ex:[
+{t:'fill', q:['Selesaikan $3(2x+1)-2(x-3)=25$. Isi hasil setiap tahap.','Solve $3(2x+1)-2(x-3)=25$. Fill in the result of each stage.'],
+ hint:['Jabarkan kedua kurung seperti Contoh 1. Ingat $(-2)\\times(-3)=+6$.','Expand both brackets as in Example 1. Remember $(-2)\\times(-3)=+6$.'],
+ rows:[[['Setelah disederhanakan: $4x+\\,$','After simplifying: $4x+\\,$'],['9'],'$=25$'],['$x=$',['4']]],
+ sol:SOL([
+  ['Jabarkan kedua kurung.','Expand both brackets.',`6x+3-2x+6=25`],
+  ['Gabungkan suku sejenis: $6x-2x=4x$ dan $3+6=9$.','Combine like terms: $6x-2x=4x$ and $3+6=9$.',`4x+9=25`],
+  ['Kurangi 9, lalu bagi 4.','Subtract 9, then divide by 4.',`4x=16 \\Rightarrow x=4`],
+  ['Periksa.','Check.',`3(9)-2(1)=27-2=25\\ \\checkmark`]],['$4x+9=25$, $x=4$','$4x+9=25$, $x=4$'])},
+{t:'mc', q:['Penyelesaian $\\frac{x+2}{3}=\\frac{x-1}{2}$ adalah …','The solution of $\\frac{x+2}{3}=\\frac{x-1}{2}$ is …'],
+ hint:['Kali silang seperti Contoh 2: $2(x+2)=3(x-1)$.','Cross multiply as in Example 2: $2(x+2)=3(x-1)$.'],
+ opts:['$x=7$','$x=1$','$x=-7$','$x=5$'],
+ sol:SOL([
+  ['Kali silang, pembilang diberi kurung.','Cross multiply, with brackets around the numerators.',`2(x+2)=3(x-1)`],
+  ['Jabarkan.','Expand.',`2x+4=3x-3`],
+  ['Kumpulkan: kurangi $2x$ dan tambah 3 pada kedua ruas.','Collect: subtract $2x$ and add 3 on both sides.',`4+3=3x-2x \\Rightarrow 7=x`],
+  ['Periksa.','Check.',`\\frac{9}{3}=3,\\quad \\frac{6}{2}=3\\ \\checkmark`]],['$x=7$','$x=7$'])},
+{t:'dd', q:['Lengkapi langkah penyelesaian $\\frac{x}{4}+\\frac{x}{2}=9$.','Complete the steps for solving $\\frac{x}{4}+\\frac{x}{2}=9$.'],
+ hint:['KPK dari 4 dan 2 adalah 4. Kalikan SEMUA suku dengan 4 (Contoh 3).','The LCM of 4 and 2 is 4. Multiply ALL terms by 4 (Example 3).'],
+ bank:['$2x$','$36$','$3x$','$12$','$9$','$18$','$x$'],
+ lines:[[['Kalikan semua suku dengan 4:','Multiply all terms by 4:'],'$x\\;+$',0,'$=$',1],[['Gabungkan:','Combine:'],2,'$=36$'],[['Jadi:','So:'],'$x=$',3]],
+ ans:['$2x$','$36$','$3x$','$12$'],
+ sol:SOL([
+  ['Kalikan setiap suku dengan KPK 4.','Multiply every term by the LCM, 4.',`4\\cdot\\frac{x}{4}+4\\cdot\\frac{x}{2}=4\\cdot 9 \\Rightarrow x+2x=36`],
+  ['Gabungkan suku sejenis.','Combine like terms.',`3x=36`],
+  ['Bagi dengan 3.','Divide by 3.',`x=12`],
+  ['Periksa.','Check.',`\\frac{12}{4}+\\frac{12}{2}=3+6=9\\ \\checkmark`]],['$x+2x=36$, $3x=36$, $x=12$','$x+2x=36$, $3x=36$, $x=12$'])},
+{t:'mc', q:['Sisi-sisi sebuah segitiga adalah $x$ cm, $(x+2)$ cm, dan $(x+4)$ cm. Kelilingnya 30 cm. Panjang sisi <b>terpanjang</b> adalah …','The sides of a triangle are $x$ cm, $(x+2)$ cm, and $(x+4)$ cm. Its perimeter is 30 cm. The length of the <b>longest</b> side is …'],
+ fig:triSVG('x','x + 2','x + 4','K = 30 cm'),
+ hint:['Keliling = jumlah ketiga sisi. Setelah dapat $x$, jangan lupa hitung sisi terpanjang.','Perimeter = sum of the three sides. After finding $x$, remember to compute the longest side.'],
+ opts:['12 cm','8 cm','10 cm','14 cm'],
+ sol:SOL([
+  ['Jumlahkan ketiga sisi dan samakan dengan keliling.','Add the three sides and set equal to the perimeter.',`x+(x+2)+(x+4)=30`],
+  ['Gabungkan suku sejenis.','Combine like terms.',`3x+6=30`],
+  ['Selesaikan.','Solve.',`3x=24 \\Rightarrow x=8`],
+  ['Sisi terpanjang adalah $x+4$.','The longest side is $x+4$.',`8+4=12`],
+  ['Periksa: $8+10+12=30$ ✓. Ingat: 8 adalah nilai $x$, bukan jawaban yang ditanyakan.','Check: $8+10+12=30$ ✓. Remember: 8 is the value of $x$, not the answer asked for.',``]],['12 cm','12 cm'])},
+{t:'tf', q:['Perhatikan persamaan $0{,}2x+1=0{,}5x-0{,}5$. Tentukan benar atau salah.','Look at the equation $0{,}2x+1=0{,}5x-0{,}5$. Decide true or false.'],
+ hint:['Kalikan semua suku dengan 10 seperti Contoh 4.','Multiply all terms by 10 as in Example 4.'],
+ items:[[['Mengalikan semua suku dengan 10 menghasilkan $2x+10=5x-5$.','Multiplying all terms by 10 gives $2x+10=5x-5$.'],true],[['Setelah suku dikumpulkan diperoleh $-3x=15$.','After collecting terms we get $-3x=15$.'],false],[['Penyelesaiannya $x=5$.','The solution is $x=5$.'],true],[['Untuk $x=5$, kedua ruas bernilai 2.','For $x=5$, both sides equal 2.'],true]],
+ sol:SOL([
+  ['Kalikan setiap suku dengan 10. <b>Benar</b>.','Multiply every term by 10. <b>True</b>.',`2x+10=5x-5`],
+  ['Kurangi $5x$ dan kurangi 10 di kedua ruas: hasilnya $-3x=-15$, bukan $-3x=15$. <b>Salah</b>.','Subtract $5x$ and subtract 10 on both sides: the result is $-3x=-15$, not $-3x=15$. <b>False</b>.',`2x-5x=-5-10 \\Rightarrow -3x=-15`],
+  ['Bagi dengan $-3$. <b>Benar</b>.','Divide by $-3$. <b>True</b>.',`x=\\frac{-15}{-3}=5`],
+  ['Substitusi. <b>Benar</b>.','Substitute. <b>True</b>.',`0{,}2(5)+1=2,\\quad 0{,}5(5)-0{,}5=2\\ \\checkmark`]])}
+]},
+
+/* ======================= 6. INDEPENDENT PRACTICE ======================= */
+{ id:'independent', time:'00:40 – 00:55', icon:'🏃', nav:['Latihan Mandiri','Independent Practice'], title:['Latihan Mandiri','Independent Practice'],
+explain:
+H('✅ Daftar Periksa Sebelum Mengerjakan','✅ Checklist Before You Start')+
+UL([['Ada kurung? Jabarkan dulu, kalikan ke SETIAP suku.','Brackets? Expand first, multiply EVERY term.'],['Ada pecahan atau desimal? Kalikan SEMUA suku dengan KPK (atau 10, 100).','Fractions or decimals? Multiply ALL terms by the LCM (or 10, 100).'],['Kumpulkan suku $x$ di satu ruas, konstanta di ruas lain, dengan operasi yang sama di kedua ruas.','Collect $x$-terms on one side and constants on the other, using the same operation on both sides.'],['Bagi dengan koefisien $x$ beserta tandanya.','Divide by the coefficient of $x$ including its sign.'],['Periksa dengan substitusi, dan jawab pertanyaan yang benar-benar ditanyakan.','Check by substitution, and answer the question that was actually asked.']])+
+H('⚠️ Tiga Kesalahan yang Sering Terjadi','⚠️ Three Common Mistakes')+
+TABLE([['Salah','Wrong'],['Benar','Correct'],['Catatan','Note']],[
+ ['$5-2(x-3)=5-2x-6$','$5-2(x-3)=5-2x+6$',['$(-2)(-3)=+6$','$(-2)(-3)=+6$']],
+ ['$\\frac{x}{2}+1=3 \\Rightarrow x+1=6$','$\\frac{x}{2}+1=3 \\Rightarrow x+2=6$',['Angka 1 juga harus dikali 2','The 1 must also be multiplied by 2']],
+ ['$3x=2x+5 \\Rightarrow 5x=5$','$3x-2x=5 \\Rightarrow x=5$',['Memindah suku = tandanya berubah','Moving a term = its sign changes']]])+
+EXM(['Contoh A','Example A'],['Selesaikan $5-2(x-3)=3x-9$.','Solve $5-2(x-3)=3x-9$.'],[
+ ['Jabarkan kurung.','Expand the brackets.',`5-2x+6=3x-9`],
+ ['Sederhanakan ruas kiri.','Simplify the left side.',`11-2x=3x-9`],
+ ['Tambah $2x$ dan tambah 9 di kedua ruas.','Add $2x$ and add 9 on both sides.',`11+9=3x+2x \\Rightarrow 20=5x`],
+ ['Bagi dengan 5.','Divide by 5.',`x=4`],
+ ['Periksa.','Check.',`5-2(1)=3,\\quad 3(4)-9=3\\ \\checkmark`]],['$x=4$','$x=4$'])+
+EXM(['Contoh B','Example B'],['Selesaikan $\\frac{3x-2}{4}-\\frac{x}{2}=1$.','Solve $\\frac{3x-2}{4}-\\frac{x}{2}=1$.'],[
+ ['KPK 4 dan 2 adalah 4. Kalikan semua suku dengan 4.','The LCM of 4 and 2 is 4. Multiply all terms by 4.',`(3x-2)-2x=4`],
+ ['Sederhanakan.','Simplify.',`x-2=4`],
+ ['Tambah 2.','Add 2.',`x=6`],
+ ['Periksa.','Check.',`\\frac{16}{4}-\\frac{6}{2}=4-3=1\\ \\checkmark`]],['$x=6$','$x=6$'])+
+EXM(['Contoh C: Soal cerita uang','Example C: Money word problem'],['Uang Budi Rp5.000 kurangnya dari dua kali uang Siti. Jumlah uang mereka Rp55.000. Berapa uang masing-masing?','Budi has Rp5,000 less than twice Siti\'s money. Together they have Rp55,000. How much does each have?'],[
+ ['Misalkan uang Siti $=x$, maka uang Budi $=2x-5.000$.','Let Siti\'s money $=x$, so Budi\'s money $=2x-5.000$.',``],
+ ['Jumlahkan dan samakan dengan total.','Add them and set equal to the total.',`x+(2x-5.000)=55.000`],
+ ['Gabungkan suku sejenis.','Combine like terms.',`3x-5.000=55.000`],
+ ['Selesaikan.','Solve.',`3x=60.000 \\Rightarrow x=20.000`],
+ ['Uang Budi $=2(20.000)-5.000=35.000$. Periksa: $20.000+35.000=55.000$ ✓','Budi\'s money $=2(20.000)-5.000=35.000$. Check: $20.000+35.000=55.000$ ✓',``]],['Siti Rp20.000, Budi Rp35.000','Siti Rp20,000, Budi Rp35,000']),
+ex:[
+{t:'fill', q:['Selesaikan $7x-3(x+2)=2x+10$.','Solve $7x-3(x+2)=2x+10$.'],
+ rows:[['$x=$',['8']]],
+ sol:SOL([
+  ['Jabarkan kurung.','Expand the brackets.',`7x-3x-6=2x+10`],
+  ['Sederhanakan ruas kiri.','Simplify the left side.',`4x-6=2x+10`],
+  ['Kurangi $2x$ dan tambah 6 di kedua ruas.','Subtract $2x$ and add 6 on both sides.',`4x-2x=10+6 \\Rightarrow 2x=16`],
+  ['Bagi dengan 2.','Divide by 2.',`x=8`],
+  ['Periksa.','Check.',`7(8)-3(10)=56-30=26,\\quad 2(8)+10=26\\ \\checkmark`]],['$x=8$','$x=8$'])},
+{t:'mc', q:['Penyelesaian $\\frac{x+5}{3}=\\frac{2x+1}{5}$ adalah …','The solution of $\\frac{x+5}{3}=\\frac{2x+1}{5}$ is …'],
+ opts:['$x=22$','$x=28$','$x=-22$','$x=2$'],
+ sol:SOL([
+  ['Kali silang.','Cross multiply.',`5(x+5)=3(2x+1)`],
+  ['Jabarkan.','Expand.',`5x+25=6x+3`],
+  ['Kurangi $5x$ dan kurangi 3 di kedua ruas.','Subtract $5x$ and subtract 3 on both sides.',`25-3=6x-5x \\Rightarrow 22=x`],
+  ['Periksa.','Check.',`\\frac{27}{3}=9,\\quad \\frac{45}{5}=9\\ \\checkmark`]],['$x=22$','$x=22$'])},
+{t:'cb', q:['Persamaan mana saja yang penyelesaiannya $x=-2$?','Which equations have the solution $x=-2$?'],
+ opts:[['$3x+10=4$',true],['$5-2x=9$',true],['$\\frac{x}{2}+4=3$',true],['$-x+3=5$',true],['$2(x+5)=8$',false],['$4x-1=3x+1$',false]],
+ sol:SOL([
+  ['Substitusikan $x=-2$.','Substitute $x=-2$.',`3(-2)+10=4\\ \\checkmark \\qquad 5-2(-2)=9\\ \\checkmark`],
+  ['','',`\\frac{-2}{2}+4=3\\ \\checkmark \\qquad -(-2)+3=5\\ \\checkmark`],
+  ['Dua yang lain tidak cocok.','The other two do not work.',`2(-2+5)=6\\neq 8 \\qquad 4(-2)-1=-9\\neq 3(-2)+1=-5`]],['$3x+10=4$, $5-2x=9$, $\\frac{x}{2}+4=3$, $-x+3=5$','$3x+10=4$, $5-2x=9$, $\\frac{x}{2}+4=3$, $-x+3=5$'])},
+{t:'pair', q:['Pasangkan setiap persamaan dengan penyelesaiannya.','Match each equation with its solution.'],
+ pairs:[['$2x-9=11$','$x=10$'],['$\\frac{x}{3}+4=1$','$x=-9$'],['$5(x-2)=3x$','$x=5$'],['$0{,}4x=2{,}8$','$x=7$'],['$6-x=2x+18$','$x=-4$']],
+ sol:SOL([
+  ['','',`2x-9=11 \\Rightarrow 2x=20 \\Rightarrow x=10`],
+  ['Kurangi 4, lalu kali 3.','Subtract 4, then multiply by 3.',`\\frac{x}{3}=-3 \\Rightarrow x=-9`],
+  ['Jabarkan, lalu kumpulkan suku $x$.','Expand, then collect $x$-terms.',`5x-10=3x \\Rightarrow 2x=10 \\Rightarrow x=5`],
+  ['Kali 10 di kedua ruas.','Multiply both sides by 10.',`4x=28 \\Rightarrow x=7`],
+  ['Kurangi 6 dan kurangi $2x$.','Subtract 6 and subtract $2x$.',`-x-2x=18-6 \\Rightarrow -3x=12 \\Rightarrow x=-4`]])},
+{t:'dd', q:['🔵 Pak Adi membagikan 54 kelereng kepada Andi dan Bima. Bima mendapat 6 lebih banyak dari dua kali bagian Andi. Lengkapi penyelesaiannya ($x$ = bagian Andi).','🔵 Mr Adi gives 54 marbles to Andi and Bima. Bima gets 6 more than twice Andi\'s share. Complete the solution ($x$ = Andi\'s share).'],
+ bank:['$2x+6$','$2x-6$','$48$','$60$','$16$','$20$','$38$'],
+ lines:[['$x+($',0,'$)=54$'],['$3x=$',1],['$x=$',2,['kelereng (Andi)','marbles (Andi)']],[['Bagian Bima','Bima\'s share'],'$=$',3]],
+ ans:['$2x+6$','$48$','$16$','$38$'],
+ sol:SOL([
+  ['"6 lebih banyak dari dua kali bagian Andi" berarti $2x+6$.','"6 more than twice Andi\'s share" means $2x+6$.',`x+(2x+6)=54`],
+  ['Gabungkan lalu kurangi 6.','Combine, then subtract 6.',`3x+6=54 \\Rightarrow 3x=48`],
+  ['Bagi dengan 3.','Divide by 3.',`x=16`],
+  ['Bagian Bima.','Bima\'s share.',`2(16)+6=38`],
+  ['Periksa: $16+38=54$ ✓','Check: $16+38=54$ ✓',``]],['Andi 16, Bima 38','Andi 16, Bima 38'])}
+]},
+
+/* ======================= 7. CONSOLIDATION ======================= */
+{ id:'consolidation', time:'00:55 – 01:00', icon:'🏁', nav:['Konsolidasi & Refleksi','Consolidation & Reflection'], title:['Konsolidasi & Refleksi','Consolidation & Reflection'],
+explain:
+H('📌 Poin Penting','📌 Key Points')+
+`<div class="kp">`+[
+ ['PLSV berbentuk $ax+b=c$ dengan $a\\neq 0$: satu variabel, pangkat 1.','A linear equation in one variable has the form $ax+b=c$ with $a\\neq 0$: one variable, power 1.'],
+ ['Persamaan seperti timbangan: lakukan operasi yang SAMA pada KEDUA ruas.','An equation is like a balance: do the SAME operation to BOTH sides.'],
+ ['Urutan: kurung → pecahan/desimal → kumpulkan suku → bagi koefisien.','Order: brackets → fractions/decimals → collect terms → divide by the coefficient.'],
+ ['Pecahan: kalikan SEMUA suku dengan KPK penyebut; pembilang diberi kurung.','Fractions: multiply ALL terms by the LCM of the denominators; keep numerators in brackets.'],
+ ['$3=5$ → tidak ada penyelesaian; $2=2$ → tak hingga banyak penyelesaian.','$3=5$ → no solution; $2=2$ → infinitely many solutions.'],
+ ['Selalu periksa dengan substitusi dan jawab yang ditanyakan.','Always check by substitution and answer what is asked.']
+].map(function(x,i){return '<div><span class="n">'+(i+1)+'</span>'+bi(x)+'</div>';}).join('')+`</div>`+
+FORM(['Contoh ringkas semua langkah','A short example of all steps'],`\\frac{x+1}{2}-1=\\frac{x}{3} \\;\\xrightarrow{\\times 6}\\; 3(x+1)-6=2x \\;\\Rightarrow\\; 3x-3=2x \\;\\Rightarrow\\; x=3`)+
+H('🤔 Pertanyaan Refleksi','🤔 Reflection Questions')+
+`<div class="card" style="background:var(--pri2);border:0">`+[
+ ['Langkah mana yang paling sering membuatmu salah hari ini? Apa yang akan kamu lakukan agar tidak terulang?','Which step caused you the most mistakes today? What will you do so it does not happen again?'],
+ ['Mengapa kita harus melakukan operasi yang sama pada kedua ruas persamaan? Jelaskan dengan contoh timbangan.','Why must we do the same operation on both sides of an equation? Explain with the balance example.'],
+ ['Bagaimana cara kamu mengetahui bahwa sebuah persamaan tidak memiliki penyelesaian?','How can you tell that an equation has no solution?'],
+ ['Tuliskan satu situasi di kehidupanmu yang bisa dimodelkan dengan PLSV.','Write one situation in your life that can be modelled with a linear equation.']
+].map(function(x,i){return '<div style="margin:10px 0"><b>'+(i+1)+'.</b> '+bi(x)+'<textarea aria-label="jawaban refleksi '+(i+1)+'" placeholder="Tulis jawabanmu di sini... / Write your answer here..."></textarea></div>';}).join('')+`</div>`,
+exit:[
+{t:'fill', q:['Selesaikan $6x-5=4x+9$.','Solve $6x-5=4x+9$.'],
+ rows:[['$x=$',['7']]],
+ sol:SOL([
+  ['Kurangi $4x$ dan tambah 5 di kedua ruas.','Subtract $4x$ and add 5 on both sides.',`6x-4x=9+5 \\Rightarrow 2x=14`],
+  ['Bagi dengan 2.','Divide by 2.',`x=7`],
+  ['Periksa.','Check.',`6(7)-5=37,\\quad 4(7)+9=37\\ \\checkmark`]],['$x=7$','$x=7$'])},
+{t:'mc', q:['Penyelesaian $\\frac{x}{3}-2=\\frac{x}{4}$ adalah …','The solution of $\\frac{x}{3}-2=\\frac{x}{4}$ is …'],
+ opts:['$x=24$','$x=12$','$x=-24$','$x=8$'],
+ sol:SOL([
+  ['KPK 3 dan 4 adalah 12. Kalikan semua suku dengan 12, termasuk $-2$.','The LCM of 3 and 4 is 12. Multiply all terms by 12, including $-2$.',`4x-24=3x`],
+  ['Kurangi $3x$ dan tambah 24.','Subtract $3x$ and add 24.',`x=24`],
+  ['Periksa.','Check.',`\\frac{24}{3}-2=6,\\quad \\frac{24}{4}=6\\ \\checkmark`]],['$x=24$','$x=24$'])},
+{t:'tf', q:['Tentukan benar atau salah.','Decide true or false.'],
+ items:[[['$3(x-1)=3x-3$ tidak memiliki penyelesaian.','$3(x-1)=3x-3$ has no solution.'],false],[['$x+5=x+7$ tidak memiliki penyelesaian.','$x+5=x+7$ has no solution.'],true]],
+ sol:SOL([
+  ['Jabarkan: $3x-3=3x-3$, lalu $-3=-3$ selalu benar → tak hingga banyak penyelesaian. <b>Salah</b>.','Expand: $3x-3=3x-3$, then $-3=-3$ is always true → infinitely many solutions. <b>False</b>.',`-3=-3`],
+  ['Kurangi $x$: $5=7$ salah → tidak ada penyelesaian. <b>Benar</b>.','Subtract $x$: $5=7$ is false → no solution. <b>True</b>.',`5=7`]])}
+],
+end:
+`<div class="exh"><span style="font-size:28px">🏠</span><h3>`+bi(['Latihan Lanjutan (Follow-Up Practice)','Follow-Up Practice'])+`</h3></div><div class="card">`+
+P('Kerjakan di buku tulis. Setelah selesai, buka pembahasan untuk mencocokkan langkahmu.','Work in your exercise book. When you finish, open the solution to compare your steps.')+
+DX(['1. Selesaikan $9-4x=2x-15$.','1. Solve $9-4x=2x-15$.'],SOL([['Tambah $4x$ dan tambah 15 di kedua ruas.','Add $4x$ and add 15 on both sides.',`9+15=2x+4x \\Rightarrow 24=6x`],['Bagi dengan 6.','Divide by 6.',`x=4`],['Periksa.','Check.',`9-16=-7,\\quad 8-15=-7\\ \\checkmark`]],['$x=4$','$x=4$']))+
+DX(['2. Selesaikan $2(3x-4)-(x+1)=16$.','2. Solve $2(3x-4)-(x+1)=16$.'],SOL([['Jabarkan. Tanda minus di depan kurung mengubah semua tanda di dalamnya.','Expand. The minus sign in front of the brackets changes every sign inside.',`6x-8-x-1=16`],['Sederhanakan.','Simplify.',`5x-9=16`],['Selesaikan.','Solve.',`5x=25 \\Rightarrow x=5`],['Periksa.','Check.',`2(11)-6=16\\ \\checkmark`]],['$x=5$','$x=5$']))+
+DX(['3. Selesaikan $\\frac{x-2}{3}+\\frac{x+1}{4}=\\frac{5}{2}$.','3. Solve $\\frac{x-2}{3}+\\frac{x+1}{4}=\\frac{5}{2}$.'],SOL([['KPK 3, 4, dan 2 adalah 12. Kalikan semua suku dengan 12.','The LCM of 3, 4 and 2 is 12. Multiply all terms by 12.',`4(x-2)+3(x+1)=30`],['Jabarkan.','Expand.',`4x-8+3x+3=30`],['Sederhanakan dan selesaikan.','Simplify and solve.',`7x-5=30 \\Rightarrow 7x=35 \\Rightarrow x=5`],['Periksa.','Check.',`\\frac{3}{3}+\\frac{6}{4}=1+\\frac{3}{2}=\\frac{5}{2}\\ \\checkmark`]],['$x=5$','$x=5$']))+
+DX(['4. Jumlah tiga bilangan genap berurutan adalah 78. Tentukan ketiga bilangan itu.','4. The sum of three consecutive even numbers is 78. Find the three numbers.'],SOL([['Bilangan genap berurutan selisihnya 2: $n$, $n+2$, $n+4$.','Consecutive even numbers differ by 2: $n$, $n+2$, $n+4$.',`n+(n+2)+(n+4)=78`],['Sederhanakan.','Simplify.',`3n+6=78 \\Rightarrow 3n=72 \\Rightarrow n=24`],['Periksa: $24+26+28=78$ ✓','Check: $24+26+28=78$ ✓',``]],['24, 26, 28','24, 26, 28']))+
+DX(['5. Panjang sebuah persegi panjang 5 cm lebih dari lebarnya. Kelilingnya 50 cm. Tentukan panjang dan lebarnya.','5. The length of a rectangle is 5 cm more than its width. Its perimeter is 50 cm. Find the length and width.'],SOL([['Misalkan lebar $=l$, panjang $=l+5$.','Let the width $=l$, the length $=l+5$.',`2\\big(l+(l+5)\\big)=50`],['Sederhanakan.','Simplify.',`2(2l+5)=50 \\Rightarrow 4l+10=50`],['Selesaikan.','Solve.',`4l=40 \\Rightarrow l=10`],['Panjang $=15$ cm. Periksa: $2(15+10)=50$ ✓','Length $=15$ cm. Check: $2(15+10)=50$ ✓',``]],['Lebar 10 cm, panjang 15 cm','Width 10 cm, length 15 cm']))+
+`</div>`,
+ex:[]},
+
+/* ======================= TASK 1 ======================= */
+{ id:'task1', task:true, icon:'1️⃣', nav:['Tugas 1: Persamaan Satu & Dua Langkah','Task 1: One- & Two-Step Equations'], title:['Tugas 1: Persamaan Satu dan Dua Langkah','Task 1: One- and Two-Step Equations'],
+explain:UL([['Batalkan operasi pada $x$ dengan operasi kebalikannya, di KEDUA ruas.','Undo the operation on $x$ with its inverse, on BOTH sides.'],['Dua langkah: batalkan penjumlahan/pengurangan dulu, baru perkalian/pembagian.','Two steps: undo addition/subtraction first, then multiplication/division.'],['Bagi dengan koefisien beserta tandanya; periksa dengan substitusi.','Divide by the coefficient including its sign; check by substitution.']])+FORM(['Contoh','Example'],`2x+5=17 \\Rightarrow 2x=12 \\Rightarrow x=6`),
+ex:[
+{t:'mc', q:['Penyelesaian $x+15=9$ adalah …','The solution of $x+15=9$ is …'],opts:['$x=-6$','$x=6$','$x=24$','$x=-24$'],
+ sol:SOL([['Kurangi kedua ruas dengan 15.','Subtract 15 from both sides.',`x=9-15=-6`],['Periksa.','Check.',`-6+15=9\\ \\checkmark`]],['$x=-6$','$x=-6$'])},
+{t:'fill', q:['Selesaikan $3x-7=20$.','Solve $3x-7=20$.'],rows:[['$x=$',['9']]],
+ sol:SOL([['Tambah 7 di kedua ruas.','Add 7 to both sides.',`3x=27`],['Bagi dengan 3.','Divide by 3.',`x=9`],['Periksa.','Check.',`3(9)-7=20\\ \\checkmark`]],['$x=9$','$x=9$'])},
+{t:'mc', q:['Penyelesaian $\\frac{x}{4}=-3$ adalah …','The solution of $\\frac{x}{4}=-3$ is …'],opts:['$x=-12$','$x=12$','$x=-\\frac{3}{4}$','$x=-7$'],
+ sol:SOL([['Kalikan kedua ruas dengan 4.','Multiply both sides by 4.',`x=-3\\cdot 4=-12`],['Periksa.','Check.',`\\frac{-12}{4}=-3\\ \\checkmark`]],['$x=-12$','$x=-12$'])},
+{t:'tf', q:['Tentukan benar atau salah.','Decide true or false.'],items:[[['Penyelesaian $5x=0$ adalah $x=0$.','The solution of $5x=0$ is $x=0$.'],true],[['Penyelesaian $x-3=-3$ adalah $x=-6$.','The solution of $x-3=-3$ is $x=-6$.'],false],[['$x=2$ adalah penyelesaian $4x+1=9$.','$x=2$ is a solution of $4x+1=9$.'],true]],
+ sol:SOL([['Bagi dengan 5: $x=0$. <b>Benar</b>.','Divide by 5: $x=0$. <b>True</b>.',`x=\\frac{0}{5}=0`],['Tambah 3: $x=0$, bukan $-6$. <b>Salah</b>.','Add 3: $x=0$, not $-6$. <b>False</b>.',`x=-3+3=0`],['Substitusi. <b>Benar</b>.','Substitute. <b>True</b>.',`4(2)+1=9\\ \\checkmark`]])},
+{t:'cb', q:['Pilih semua pernyataan yang benar tentang penyelesaian $2x+5=17$.','Select all correct statements about solving $2x+5=17$.'],
+ opts:[[['Langkah pertama: kurangi kedua ruas dengan 5.','First step: subtract 5 from both sides.'],true],[['Setelah memperoleh $2x=12$, bagi kedua ruas dengan 2.','After getting $2x=12$, divide both sides by 2.'],true],[['Hasil akhirnya $x=6$.','The final result is $x=6$.'],true],[['Langkah pertama: tambah kedua ruas dengan 5.','First step: add 5 to both sides.'],false],[['Hasil akhirnya $x=11$.','The final result is $x=11$.'],false]],
+ sol:SOL([['Batalkan $+5$ dengan mengurangi 5.','Undo $+5$ by subtracting 5.',`2x=17-5=12`],['Batalkan $\\times 2$ dengan membagi 2.','Undo $\\times 2$ by dividing by 2.',`x=6`],['$x=11$ salah karena $2(11)+5=27\\neq 17$.','$x=11$ is wrong because $2(11)+5=27\\neq 17$.',``]])},
+{t:'pair', q:['Pasangkan persamaan dengan penyelesaiannya.','Match each equation with its solution.'],pairs:[['$x-4=10$','$x=14$'],['$4x=10$','$x=\\frac{5}{2}$'],['$x+4=10$','$x=6$'],['$\\frac{x}{4}=10$','$x=40$']],
+ sol:SOL([['Tambah 4.','Add 4.',`x-4=10\\Rightarrow x=14`],['Bagi 4, sederhanakan pecahan.','Divide by 4, simplify the fraction.',`4x=10\\Rightarrow x=\\frac{10}{4}=\\frac{5}{2}`],['Kurangi 4.','Subtract 4.',`x+4=10\\Rightarrow x=6`],['Kali 4.','Multiply by 4.',`\\frac{x}{4}=10\\Rightarrow x=40`]])},
+{t:'sort', q:['Urutkan langkah penyelesaian $5x+8=3$ dari awal sampai akhir.','Arrange the steps for solving $5x+8=3$ from first to last.'],items:['$5x+8-8=3-8$','$5x=-5$','$\\frac{5x}{5}=\\frac{-5}{5}$','$x=-1$'],
+ sol:SOL([['Kurangi 8 di kedua ruas.','Subtract 8 from both sides.',`5x+8-8=3-8`],['Sederhanakan.','Simplify.',`5x=-5`],['Bagi kedua ruas dengan 5.','Divide both sides by 5.',`\\frac{5x}{5}=\\frac{-5}{5}`],['Hasil.','Result.',`x=-1`]])},
+{t:'dd', q:['Lengkapi penyelesaian $-2x+9=1$.','Complete the solution of $-2x+9=1$.'],bank:['$-8$','$4$','$10$','$-4$','$8$'],
+ lines:[['$-2x=$',0],['$x=$',1]],ans:['$-8$','$4$'],
+ sol:SOL([['Kurangi 9 di kedua ruas.','Subtract 9 from both sides.',`-2x=1-9=-8`],['Bagi dengan $-2$: negatif dibagi negatif = positif.','Divide by $-2$: negative divided by negative = positive.',`x=\\frac{-8}{-2}=4`],['Periksa.','Check.',`-2(4)+9=1\\ \\checkmark`]],['$-2x=-8$, $x=4$','$-2x=-8$, $x=4$'])},
+{t:'mc', q:['Timbangan di bawah seimbang. Setiap kotak $x$ beratnya sama. Berapa nilai $x$?','The scale below is balanced. Every box $x$ has the same weight. What is the value of $x$?'],
+ fig:scaleSVG({x:3,k:[2]},{x:0,k:[14]},'3x + 2 = 14'),opts:['$x=4$','$x=5$','$x=\\frac{16}{3}$','$x=12$'],
+ sol:SOL([['Tulis persamaan dari timbangan: 3 kotak dan beban 2 di kiri, beban 14 di kanan.','Write the equation from the scale: 3 boxes and a weight of 2 on the left, a weight of 14 on the right.',`3x+2=14`],['Ambil beban 2 dari kedua piring.','Remove a weight of 2 from both pans.',`3x=12`],['Bagi menjadi 3 bagian sama.','Split into 3 equal parts.',`x=4`]],['$x=4$','$x=4$'])},
+{t:'fill', q:['Selesaikan $7-x=12$.','Solve $7-x=12$.'],rows:[['$x=$',['-5']]],
+ sol:SOL([['Kurangi 7 di kedua ruas.','Subtract 7 from both sides.',`-x=5`],['Kalikan dengan $-1$.','Multiply by $-1$.',`x=-5`],['Periksa.','Check.',`7-(-5)=12\\ \\checkmark`]],['$x=-5$','$x=-5$'])}
+]},
+
+/* ======================= TASK 2 ======================= */
+{ id:'task2', task:true, icon:'2️⃣', nav:['Tugas 2: Variabel di Kedua Ruas & Kurung','Task 2: Variables on Both Sides & Brackets'], title:['Tugas 2: Variabel di Kedua Ruas dan Kurung','Task 2: Variables on Both Sides and Brackets'],
+explain:UL([['Jabarkan kurung: kalikan ke SETIAP suku, perhatikan tanda.','Expand brackets: multiply EVERY term, watch the signs.'],['Kumpulkan suku $x$ di satu ruas dan konstanta di ruas lain.','Collect $x$-terms on one side and constants on the other.'],['$3=5$ → tidak ada penyelesaian; $2=2$ → tak hingga banyak penyelesaian.','$3=5$ → no solution; $2=2$ → infinitely many solutions.']])+FORM(['Contoh','Example'],`3(x-2)=x+8 \\Rightarrow 3x-6=x+8 \\Rightarrow 2x=14 \\Rightarrow x=7`),
+ex:[
+{t:'mc', q:['Penyelesaian $5x+4=3x+10$ adalah …','The solution of $5x+4=3x+10$ is …'],opts:['$x=3$','$x=7$','$x=-3$','$x=2$'],
+ sol:SOL([['Kurangi $3x$ dan kurangi 4.','Subtract $3x$ and subtract 4.',`5x-3x=10-4 \\Rightarrow 2x=6`],['Bagi 2.','Divide by 2.',`x=3`],['Periksa.','Check.',`19=19\\ \\checkmark`]],['$x=3$','$x=3$'])},
+{t:'fill', q:['Selesaikan $2(x+6)=20$.','Solve $2(x+6)=20$.'],rows:[['$x=$',['4']]],
+ sol:SOL([['Jabarkan.','Expand.',`2x+12=20`],['Kurangi 12, bagi 2.','Subtract 12, divide by 2.',`2x=8 \\Rightarrow x=4`],['Periksa.','Check.',`2(10)=20\\ \\checkmark`]],['$x=4$','$x=4$'])},
+{t:'tf', q:['Apakah setiap hasil penjabaran berikut benar?','Is each of the following expansions correct?'],items:[['$4(x-2)=4x-2$',false],['$-3(2-x)=-6+3x$',true],['$-(5x+1)=-5x+1$',false]],
+ sol:SOL([['4 dikali ke $-2$ juga: $4x-8$. <b>Salah</b>.','4 also multiplies $-2$: $4x-8$. <b>False</b>.',`4(x-2)=4x-8`],['$(-3)(2)=-6$ dan $(-3)(-x)=+3x$. <b>Benar</b>.','$(-3)(2)=-6$ and $(-3)(-x)=+3x$. <b>True</b>.',`-3(2-x)=-6+3x`],['Semua tanda berubah: $-5x-1$. <b>Salah</b>.','Every sign changes: $-5x-1$. <b>False</b>.',`-(5x+1)=-5x-1`]])},
+{t:'mc', q:['Penyelesaian $3(x-1)=2(x+3)$ adalah …','The solution of $3(x-1)=2(x+3)$ is …'],opts:['$x=9$','$x=3$','$x=5$','$x=-9$'],
+ sol:SOL([['Jabarkan kedua ruas.','Expand both sides.',`3x-3=2x+6`],['Kurangi $2x$, tambah 3.','Subtract $2x$, add 3.',`x=9`],['Periksa.','Check.',`3(8)=24,\\quad 2(12)=24\\ \\checkmark`]],['$x=9$','$x=9$'])},
+{t:'cb', q:['Persamaan mana saja yang penyelesaiannya $x=3$?','Which equations have the solution $x=3$?'],
+ opts:[['$2(x+1)=8$',true],['$5x-6=3x$',true],['$3(4-x)=x$',true],['$4x+1=3x+5$',false],['$x+7=2x+1$',false]],
+ sol:SOL([['Substitusi $x=3$.','Substitute $x=3$.',`2(4)=8\\ \\checkmark \\qquad 15-6=9=3(3)\\ \\checkmark \\qquad 3(1)=3\\ \\checkmark`],['Yang lain:','The others:',`4(3)+1=13\\neq 3(3)+5=14 \\qquad 3+7=10\\neq 2(3)+1=7`]],['$2(x+1)=8$, $5x-6=3x$, $3(4-x)=x$','$2(x+1)=8$, $5x-6=3x$, $3(4-x)=x$'])},
+{t:'sort', q:['Urutkan langkah penyelesaian $6x-2(x+5)=2x+4$.','Arrange the steps for solving $6x-2(x+5)=2x+4$.'],items:['$6x-2x-10=2x+4$','$4x-10=2x+4$','$4x-2x=4+10$','$2x=14$','$x=7$'],
+ sol:SOL([['Jabarkan kurung.','Expand the brackets.',`6x-2x-10=2x+4`],['Gabungkan suku sejenis di kiri.','Combine like terms on the left.',`4x-10=2x+4`],['Kumpulkan suku.','Collect terms.',`4x-2x=4+10`],['Sederhanakan.','Simplify.',`2x=14`],['Bagi 2.','Divide by 2.',`x=7`]])},
+{t:'pair', q:['Pasangkan setiap persamaan dengan banyak penyelesaiannya.','Match each equation with its number of solutions.'],
+ pairs:[['$3x+2=3x+2$',['Tak hingga banyak penyelesaian','Infinitely many solutions']],['$3x+2=3x+5$',['Tidak ada penyelesaian','No solution']],['$3x+2=2x+5$',['Satu penyelesaian: $x=3$','One solution: $x=3$']],['$3x+2=5$',['Satu penyelesaian: $x=1$','One solution: $x=1$']]],
+ sol:SOL([['Kurangi $3x$: $2=2$ selalu benar.','Subtract $3x$: $2=2$ is always true.',`2=2`],['Kurangi $3x$: $2=5$ salah.','Subtract $3x$: $2=5$ is false.',`2=5`],['Kurangi $2x$ dan 2.','Subtract $2x$ and 2.',`x=3`],['Kurangi 2, bagi 3.','Subtract 2, divide by 3.',`3x=3\\Rightarrow x=1`]])},
+{t:'fill', q:['Selesaikan $-(x-4)=3x$.','Solve $-(x-4)=3x$.'],rows:[['$x=$',['1']]],
+ sol:SOL([['Kalikan isi kurung dengan $-1$.','Multiply the brackets by $-1$.',`-x+4=3x`],['Tambah $x$ di kedua ruas.','Add $x$ to both sides.',`4=4x`],['Bagi 4.','Divide by 4.',`x=1`],['Periksa.','Check.',`-(1-4)=3=3(1)\\ \\checkmark`]],['$x=1$','$x=1$'])},
+{t:'dd', q:['Lengkapi penyelesaian $5(x-2)-3(x-4)=10$.','Complete the solution of $5(x-2)-3(x-4)=10$.'],bank:['$+12$','$-12$','$2$','$-22$','$4$','$8$'],
+ lines:[['$5x-10-3x$',0,'$=10$'],['$2x+$',1,'$=10$'],['$x=$',2]],ans:['$+12$','$2$','$4$'],
+ sol:SOL([['$(-3)\\times(-4)=+12$.','$(-3)\\times(-4)=+12$.',`5x-10-3x+12=10`],['Gabungkan: $5x-3x=2x$, $-10+12=2$.','Combine: $5x-3x=2x$, $-10+12=2$.',`2x+2=10`],['Kurangi 2, bagi 2.','Subtract 2, divide by 2.',`2x=8\\Rightarrow x=4`],['Periksa.','Check.',`5(2)-3(0)=10\\ \\checkmark`]],['$+12$, $2$, $x=4$','$+12$, $2$, $x=4$'])},
+{t:'mc', q:['Penyelesaian $8-3(x-2)=2(x-3)$ adalah …','The solution of $8-3(x-2)=2(x-3)$ is …'],opts:['$x=4$','$x=2$','$x=-4$','$x=8$'],
+ sol:SOL([['Jabarkan kedua ruas.','Expand both sides.',`8-3x+6=2x-6`],['Sederhanakan ruas kiri.','Simplify the left side.',`14-3x=2x-6`],['Tambah $3x$ dan tambah 6.','Add $3x$ and add 6.',`20=5x`],['Bagi 5.','Divide by 5.',`x=4`],['Periksa.','Check.',`8-3(2)=2,\\quad 2(1)=2\\ \\checkmark`]],['$x=4$','$x=4$'])}
+]},
+
+/* ======================= TASK 3 ======================= */
+{ id:'task3', task:true, icon:'3️⃣', nav:['Tugas 3: Pecahan & Desimal','Task 3: Fractions & Decimals'], title:['Tugas 3: Persamaan Pecahan dan Desimal','Task 3: Fraction and Decimal Equations'],
+explain:UL([['Kalikan SEMUA suku di kedua ruas dengan KPK penyebut.','Multiply ALL terms on both sides by the LCM of the denominators.'],['Pembilang berbentuk $x\\pm a$ harus diberi kurung.','Numerators like $x\\pm a$ must be put in brackets.'],['Desimal: kalikan dengan 10, 100, … sesuai banyak angka di belakang koma.','Decimals: multiply by 10, 100, … according to the number of decimal places.']])+FORM(['Contoh','Example'],`\\frac{x}{2}-\\frac{x-1}{3}=2 \\xrightarrow{\\times 6} 3x-2(x-1)=12 \\Rightarrow x=10`),
+ex:[
+{t:'mc', q:['Penyelesaian $\\frac{x}{3}+2=7$ adalah …','The solution of $\\frac{x}{3}+2=7$ is …'],opts:['$x=15$','$x=3$','$x=27$','$x=5$'],
+ sol:SOL([['Kurangi 2.','Subtract 2.',`\\frac{x}{3}=5`],['Kali 3.','Multiply by 3.',`x=15`],['Periksa.','Check.',`5+2=7\\ \\checkmark`]],['$x=15$','$x=15$'])},
+{t:'fill', q:['Selesaikan $\\frac{2x}{5}=8$.','Solve $\\frac{2x}{5}=8$.'],rows:[['$x=$',['20']]],
+ sol:SOL([['Kali 5.','Multiply by 5.',`2x=40`],['Bagi 2.','Divide by 2.',`x=20`],['Periksa.','Check.',`\\frac{40}{5}=8\\ \\checkmark`]],['$x=20$','$x=20$'])},
+{t:'mc', q:['Penyelesaian $\\frac{x}{4}-\\frac{x}{6}=1$ adalah …','The solution of $\\frac{x}{4}-\\frac{x}{6}=1$ is …'],opts:['$x=12$','$x=24$','$x=2$','$x=10$'],
+ sol:SOL([['KPK 4 dan 6 adalah 12. Kalikan semua suku dengan 12.','The LCM of 4 and 6 is 12. Multiply all terms by 12.',`3x-2x=12`],['Sederhanakan.','Simplify.',`x=12`],['Periksa.','Check.',`3-2=1\\ \\checkmark`]],['$x=12$','$x=12$'])},
+{t:'tf', q:['Perhatikan $\\frac{x+1}{2}=\\frac{x}{3}+1$. Tentukan benar atau salah.','Look at $\\frac{x+1}{2}=\\frac{x}{3}+1$. Decide true or false.'],
+ items:[[['Cukup pecahannya saja yang dikalikan 6, angka 1 tidak perlu.','Only the fractions need to be multiplied by 6, not the 1.'],false],[['Setelah dikali 6 diperoleh $3(x+1)=2x+6$.','After multiplying by 6 we get $3(x+1)=2x+6$.'],true],[['Penyelesaiannya $x=3$.','The solution is $x=3$.'],true]],
+ sol:SOL([['SEMUA suku harus dikali 6, termasuk 1. <b>Salah</b>.','ALL terms must be multiplied by 6, including 1. <b>False</b>.',`6\\cdot\\frac{x+1}{2}=6\\cdot\\frac{x}{3}+6\\cdot 1`],['Hasilnya. <b>Benar</b>.','The result. <b>True</b>.',`3(x+1)=2x+6`],['$3x+3=2x+6$, jadi $x=3$. <b>Benar</b>.','$3x+3=2x+6$, so $x=3$. <b>True</b>.',`\\frac{4}{2}=2=\\frac{3}{3}+1\\ \\checkmark`]])},
+{t:'fill', q:['Selesaikan $\\frac{x-1}{4}=\\frac{x+2}{5}$.','Solve $\\frac{x-1}{4}=\\frac{x+2}{5}$.'],rows:[['$x=$',['13']]],
+ sol:SOL([['Kali silang.','Cross multiply.',`5(x-1)=4(x+2)`],['Jabarkan.','Expand.',`5x-5=4x+8`],['Kurangi $4x$, tambah 5.','Subtract $4x$, add 5.',`x=13`],['Periksa.','Check.',`\\frac{12}{4}=3,\\quad \\frac{15}{5}=3\\ \\checkmark`]],['$x=13$','$x=13$'])},
+{t:'sort', q:['Urutkan langkah penyelesaian $\\frac{x-3}{2}=\\frac{x+1}{4}$.','Arrange the steps for solving $\\frac{x-3}{2}=\\frac{x+1}{4}$.'],items:['$2(x-3)=x+1$','$2x-6=x+1$','$2x-x=1+6$','$x=7$'],
+ sol:SOL([['Kalikan kedua ruas dengan KPK 4.','Multiply both sides by the LCM, 4.',`4\\cdot\\frac{x-3}{2}=4\\cdot\\frac{x+1}{4} \\Rightarrow 2(x-3)=x+1`],['Jabarkan.','Expand.',`2x-6=x+1`],['Kumpulkan suku.','Collect terms.',`2x-x=1+6`],['Hasil.','Result.',`x=7`],['Periksa.','Check.',`\\frac{4}{2}=2=\\frac{8}{4}\\ \\checkmark`]])},
+{t:'cb', q:['Manakah persamaan yang <b>setara</b> (penyelesaiannya sama) dengan $0{,}5x-1{,}5=2$?','Which equations are <b>equivalent</b> (have the same solution) to $0{,}5x-1{,}5=2$?'],
+ opts:[['$5x-15=20$',true],['$x-3=4$',true],['$0{,}5x=3{,}5$',true],['$5x-1{,}5=2$',false],['$5x-15=2$',false]],
+ sol:SOL([['Penyelesaian aslinya:','The original solution:',`0{,}5x=3{,}5 \\Rightarrow x=7`],['Kali 10 semua suku: $5x-15=20$ ($x=7$) ✓. Kali 2 semua suku: $x-3=4$ ($x=7$) ✓. Tambah 1,5: $0{,}5x=3{,}5$ ✓.','Multiply all terms by 10: $5x-15=20$ ($x=7$) ✓. Multiply all terms by 2: $x-3=4$ ($x=7$) ✓. Add 1.5: $0{,}5x=3{,}5$ ✓.',``],['Dua lainnya hanya mengalikan sebagian suku, sehingga penyelesaiannya berubah.','The other two multiply only some terms, so the solution changes.',`5x-1{,}5=2\\Rightarrow x=0{,}7 \\qquad 5x-15=2\\Rightarrow x=3{,}4`]])},
+{t:'pair', q:['Pasangkan persamaan desimal dengan penyelesaiannya.','Match each decimal equation with its solution.'],pairs:[['$0{,}2x=1$','$x=5$'],['$1{,}5x=-6$','$x=-4$'],['$0{,}3x+0{,}6=1{,}5$','$x=3$'],['$x-0{,}25x=6$','$x=8$']],
+ sol:SOL([['Kali 10: $2x=10$.','Multiply by 10: $2x=10$.',`x=5`],['Kali 10: $15x=-60$.','Multiply by 10: $15x=-60$.',`x=-4`],['Kali 10: $3x+6=15$, $3x=9$.','Multiply by 10: $3x+6=15$, $3x=9$.',`x=3`],['$x-0{,}25x=0{,}75x$. Kali 100: $75x=600$.','$x-0{,}25x=0{,}75x$. Multiply by 100: $75x=600$.',`x=8`]])},
+{t:'dd', q:['Lengkapi penyelesaian $\\frac{3x}{4}-\\frac{x}{3}=5$.','Complete the solution of $\\frac{3x}{4}-\\frac{x}{3}=5$.'],bank:['$9x$','$4x$','$60$','$5x$','$12$','$3x$','$20$'],
+ lines:[[['Kali 12:','Multiply by 12:'],0,'$-$',1,'$=$',2],[3,'$=60$'],['$x=$',4]],ans:['$9x$','$4x$','$60$','$5x$','$12$'],
+ sol:SOL([['KPK 4 dan 3 adalah 12.','The LCM of 4 and 3 is 12.',`12\\cdot\\frac{3x}{4}-12\\cdot\\frac{x}{3}=12\\cdot 5 \\Rightarrow 9x-4x=60`],['Sederhanakan.','Simplify.',`5x=60`],['Bagi 5.','Divide by 5.',`x=12`],['Periksa.','Check.',`\\frac{36}{4}-\\frac{12}{3}=9-4=5\\ \\checkmark`]],['$9x-4x=60$, $5x=60$, $x=12$','$9x-4x=60$, $5x=60$, $x=12$'])},
+{t:'mc', q:['Penyelesaian $\\frac{2x-1}{3}-\\frac{x-2}{2}=1$ adalah …','The solution of $\\frac{2x-1}{3}-\\frac{x-2}{2}=1$ is …'],opts:['$x=2$','$x=-2$','$x=4$','$x=8$'],
+ sol:SOL([['Kalikan semua suku dengan KPK 6. Pembilang diberi kurung.','Multiply all terms by the LCM, 6. Put the numerators in brackets.',`2(2x-1)-3(x-2)=6`],['Jabarkan: $-3\\cdot(-2)=+6$.','Expand: $-3\\cdot(-2)=+6$.',`4x-2-3x+6=6`],['Sederhanakan.','Simplify.',`x+4=6 \\Rightarrow x=2`],['Periksa.','Check.',`\\frac{3}{3}-\\frac{0}{2}=1\\ \\checkmark`]],['$x=2$','$x=2$'])}
+]},
+
+/* ======================= TASK 4 ======================= */
+{ id:'task4', task:true, icon:'4️⃣', nav:['Tugas 4: Soal Cerita','Task 4: Word Problems'], title:['Tugas 4: Soal Cerita','Task 4: Word Problems'],
+explain:FLOW([['Tentukan variabel untuk hal yang dicari.','Choose a variable for the unknown.'],['Nyatakan besaran lain dengan variabel itu.','Express other quantities using that variable.'],['Tulis persamaan dari informasi soal.','Write the equation from the given information.'],['Selesaikan, periksa, dan jawab pertanyaan.','Solve, check, and answer the question.']])+UL([['Bilangan berurutan: $n,\\ n+1,\\ n+2$. Genap/ganjil berurutan: $n,\\ n+2,\\ n+4$.','Consecutive numbers: $n,\\ n+1,\\ n+2$. Consecutive even/odd: $n,\\ n+2,\\ n+4$.'],['Umur $k$ tahun lagi: tambah $k$ pada SETIAP orang.','Age in $k$ years: add $k$ to EVERY person.'],['Keliling persegi panjang $K=2(p+l)$.','Rectangle perimeter $K=2(p+l)$.']]),
+ex:[
+{t:'mc', q:['Tiga kali suatu bilangan dikurangi 5 hasilnya 22. Bilangan itu adalah …','Three times a number minus 5 equals 22. The number is …'],opts:['9','27','$\\frac{17}{3}$','6'],
+ sol:SOL([['Misalkan bilangan $=x$.','Let the number $=x$.',`3x-5=22`],['Tambah 5, bagi 3.','Add 5, divide by 3.',`3x=27 \\Rightarrow x=9`],['Periksa.','Check.',`3(9)-5=22\\ \\checkmark`]],['9','9'])},
+{t:'fill', q:['Jumlah dua bilangan bulat berurutan adalah 51. Tentukan kedua bilangan itu.','The sum of two consecutive integers is 51. Find the two numbers.'],rows:[[['Bilangan pertama (lebih kecil) =','First (smaller) number ='],['25']],[['Bilangan kedua =','Second number ='],['26']]],
+ sol:SOL([['Misalkan bilangan pertama $n$, berikutnya $n+1$.','Let the first number be $n$, the next $n+1$.',`n+(n+1)=51`],['Sederhanakan.','Simplify.',`2n+1=51 \\Rightarrow 2n=50 \\Rightarrow n=25`],['Bilangan kedua 26. Periksa: $25+26=51$ ✓','The second number is 26. Check: $25+26=51$ ✓',``]],['25 dan 26','25 and 26'])},
+{t:'mc', q:['Panjang sebuah persegi panjang $(x+4)$ cm dan lebarnya $x$ cm. Kelilingnya 36 cm. Panjang persegi panjang itu adalah …','A rectangle has length $(x+4)$ cm and width $x$ cm. Its perimeter is 36 cm. The length of the rectangle is …'],
+ fig:rectSVG('(x + 4) cm','x cm','K = 36 cm'),opts:['11 cm','7 cm','9 cm','14 cm'],
+ sol:SOL([['Gunakan $K=2(p+l)$.','Use $K=2(p+l)$.',`2\\big((x+4)+x\\big)=36`],['Sederhanakan.','Simplify.',`2(2x+4)=36 \\Rightarrow 4x+8=36`],['Selesaikan.','Solve.',`4x=28 \\Rightarrow x=7`],['Panjang $=x+4=11$ cm. Periksa: $2(11+7)=36$ ✓','Length $=x+4=11$ cm. Check: $2(11+7)=36$ ✓',``]],['11 cm','11 cm'])},
+{t:'dd', q:['🍎🍇 Ibu membeli 2 kg apel dengan harga $x$ rupiah per kg dan 1 kg anggur seharga Rp30.000. Ibu membayar Rp70.000. Lengkapi penyelesaiannya.','🍎🍇 Mother buys 2 kg of apples at $x$ rupiah per kg and 1 kg of grapes for Rp30,000. She pays Rp70,000. Complete the solution.'],
+ bank:['$30.000$','$70.000$','$40.000$','$20.000$','$100.000$','$35.000$'],
+ lines:[['$2x+$',0,'$=$',1],['$2x=$',2],['$x=$',3,['rupiah per kg','rupiah per kg']]],ans:['$30.000$','$70.000$','$40.000$','$20.000$'],
+ sol:SOL([['Harga apel $2x$, ditambah harga anggur, sama dengan total.','The apples cost $2x$, plus the grapes, equals the total.',`2x+30.000=70.000`],['Kurangi 30.000.','Subtract 30,000.',`2x=40.000`],['Bagi 2.','Divide by 2.',`x=20.000`]],['Harga apel Rp20.000 per kg.','Apples cost Rp20,000 per kg.'])},
+{t:'tf', q:['Umur ibu sekarang 4 kali umur Ani. Jumlah umur mereka 40 tahun. Tentukan benar atau salah ($x$ = umur Ani).','Mother\'s age now is 4 times Ani\'s age. The sum of their ages is 40 years. Decide true or false ($x$ = Ani\'s age).'],
+ items:[[['Model persamaannya $x+4x=40$.','The equation model is $x+4x=40$.'],true],[['Umur Ani sekarang 10 tahun.','Ani is 10 years old now.'],false],[['Umur ibu sekarang 32 tahun.','Mother is 32 years old now.'],true],[['5 tahun lagi umur ibu 37 tahun.','In 5 years mother will be 37.'],true]],
+ sol:SOL([['Ani $=x$, ibu $=4x$, jumlah 40. <b>Benar</b>.','Ani $=x$, mother $=4x$, sum 40. <b>True</b>.',`x+4x=40`],['$5x=40$, jadi $x=8$, bukan 10. <b>Salah</b>.','$5x=40$, so $x=8$, not 10. <b>False</b>.',`x=8`],['Ibu $=4(8)=32$. <b>Benar</b>.','Mother $=4(8)=32$. <b>True</b>.',``],['$32+5=37$. <b>Benar</b>.','$32+5=37$. <b>True</b>.',``]])},
+{t:'sort', q:['Keliling segitiga sama kaki 30 cm. Panjang setiap kakinya 3 cm lebih dari alasnya. Urutkan langkah penyelesaiannya.','An isosceles triangle has perimeter 30 cm. Each of its equal sides is 3 cm longer than its base. Arrange the solving steps.'],
+ fig:triSVG('x','x + 3','x + 3','K = 30 cm'),
+ items:[['Misalkan alas $=x$ cm.','Let the base $=x$ cm.'],['Setiap kaki $=(x+3)$ cm.','Each equal side $=(x+3)$ cm.'],'$x+2(x+3)=30$','$3x+6=30$','$x=8$',['Alas 8 cm, kaki 11 cm.','Base 8 cm, equal sides 11 cm.']],
+ sol:SOL([['Tentukan variabel, lalu nyatakan kaki dengan variabel itu.','Choose the variable, then express the equal sides using it.',``],['Keliling = alas + 2 kaki.','Perimeter = base + 2 equal sides.',`x+2(x+3)=30`],['Jabarkan dan gabungkan.','Expand and combine.',`3x+6=30`],['Selesaikan.','Solve.',`x=8`],['Periksa: $8+11+11=30$ ✓','Check: $8+11+11=30$ ✓',``]])},
+{t:'pair', q:['Pasangkan kalimat dengan persamaannya ($x$ = bilangan).','Match each sentence with its equation ($x$ = the number).'],
+ pairs:[[['Lima lebihnya dari dua kali suatu bilangan adalah 17.','Five more than twice a number is 17.'],'$2x+5=17$'],[['Selisih suatu bilangan dan 7 adalah 12.','The difference of a number and 7 is 12.'],'$x-7=12$'],[['Setengah suatu bilangan ditambah 3 sama dengan 9.','Half a number plus 3 equals 9.'],'$\\frac{x}{2}+3=9$'],[['Empat kali suatu bilangan sama dengan bilangan itu ditambah 15.','Four times a number equals the number plus 15.'],'$4x=x+15$']],
+ sol:SOL([['"Lima lebihnya dari $2x$" berarti $2x+5$.','"Five more than $2x$" means $2x+5$.',`2x+5=17 \\;(x=6)`],['"Selisih bilangan dan 7" berarti $x-7$.','"Difference of a number and 7" means $x-7$.',`x-7=12 \\;(x=19)`],['"Setengah bilangan" berarti $\\frac{x}{2}$.','"Half a number" means $\\frac{x}{2}$.',`\\frac{x}{2}+3=9 \\;(x=12)`],['"Empat kali bilangan" $=4x$.','"Four times a number" $=4x$.',`4x=x+15 \\;(x=5)`]])},
+{t:'mc', q:['Uang Doni dua kali uang Rina. Jika Doni memberi Rina Rp10.000, uang mereka menjadi sama banyak. Uang Doni mula-mula adalah …','Doni has twice as much money as Rina. If Doni gives Rina Rp10,000, they will have the same amount. Doni\'s money at first is …'],
+ opts:[['Rp40.000','Rp40,000'],['Rp20.000','Rp20,000'],['Rp30.000','Rp30,000'],['Rp60.000','Rp60,000']],
+ sol:SOL([['Misalkan uang Rina $=x$, uang Doni $=2x$.','Let Rina\'s money $=x$, Doni\'s money $=2x$.',``],['Doni berkurang 10.000, Rina bertambah 10.000, lalu sama.','Doni loses 10,000, Rina gains 10,000, then they are equal.',`2x-10.000=x+10.000`],['Kurangi $x$, tambah 10.000.','Subtract $x$, add 10,000.',`x=20.000`],['Uang Doni $=2x=40.000$. Periksa: $30.000=30.000$ ✓','Doni\'s money $=2x=40.000$. Check: $30.000=30.000$ ✓',``]],['Rp40.000','Rp40,000'])},
+{t:'fill', q:['Kelas 8A memiliki 32 siswa. Banyak siswa laki-laki 4 orang lebih banyak daripada siswa perempuan. Tentukan banyak masing-masing.','Class 8A has 32 students. There are 4 more boys than girls. Find the number of each.'],
+ rows:[[['Siswa perempuan =','Girls ='],['14']],[['Siswa laki-laki =','Boys ='],['18']]],
+ sol:SOL([['Misalkan perempuan $=p$, laki-laki $=p+4$.','Let girls $=p$, boys $=p+4$.',`p+(p+4)=32`],['Selesaikan.','Solve.',`2p+4=32 \\Rightarrow 2p=28 \\Rightarrow p=14`],['Laki-laki $=18$. Periksa: $14+18=32$ ✓','Boys $=18$. Check: $14+18=32$ ✓',``]],['14 perempuan, 18 laki-laki','14 girls, 18 boys'])},
+{t:'cb', q:['Ayah 28 tahun lebih tua daripada anaknya. Empat tahun lagi, umur ayah 3 kali umur anaknya. Pilih semua pernyataan yang benar ($x$ = umur anak sekarang).','Father is 28 years older than his child. In four years, father\'s age will be 3 times the child\'s age. Select all correct statements ($x$ = the child\'s age now).'],
+ opts:[[['Model persamaannya $x+32=3(x+4)$.','The equation model is $x+32=3(x+4)$.'],true],[['Umur anak sekarang 10 tahun.','The child is 10 years old now.'],true],[['Umur ayah sekarang 38 tahun.','Father is 38 years old now.'],true],[['Model persamaannya $x+28=3x+4$.','The equation model is $x+28=3x+4$.'],false],[['Umur anak sekarang 14 tahun.','The child is 14 years old now.'],false]],
+ sol:SOL([['Sekarang: anak $x$, ayah $x+28$. Empat tahun lagi: anak $x+4$, ayah $x+32$.','Now: child $x$, father $x+28$. In four years: child $x+4$, father $x+32$.',`x+32=3(x+4)`],['Jabarkan.','Expand.',`x+32=3x+12`],['Selesaikan.','Solve.',`20=2x \\Rightarrow x=10`],['Ayah $=38$. Periksa: $42=3\\times 14$ ✓. (14 adalah umur anak 4 tahun lagi, bukan sekarang.)','Father $=38$. Check: $42=3\\times 14$ ✓. (14 is the child\'s age in 4 years, not now.)',``]])}
+]},
+
+/* ======================= TASK 5 ======================= */
+{ id:'task5', task:true, icon:'5️⃣', nav:['Tugas 5: Campuran & HOTS','Task 5: Mixed & Higher-Order'], title:['Tugas 5: Soal Campuran dan HOTS','Task 5: Mixed and Higher-Order Thinking'],
+explain:UL([['Jika diminta nilai bentuk lain (misalnya $2x+1$), cari $x$ dulu lalu substitusi.','If asked for the value of another expression (e.g. $2x+1$), find $x$ first, then substitute.'],['Jika penyelesaian sudah diketahui, substitusikan untuk mencari konstanta yang belum diketahui.','If the solution is known, substitute it to find an unknown constant.'],['Analisis kesalahan: periksa setiap langkah, terutama tanda saat menjabarkan kurung.','Error analysis: check every step, especially signs when expanding brackets.']]),
+ex:[
+{t:'mc', q:['Jika $3x-4=11$, maka nilai $2x+1$ adalah …','If $3x-4=11$, then the value of $2x+1$ is …'],opts:['11','5','9','13'],
+ sol:SOL([['Cari $x$ dulu.','Find $x$ first.',`3x=15 \\Rightarrow x=5`],['Substitusikan ke $2x+1$.','Substitute into $2x+1$.',`2(5)+1=11`]],['11','11'])},
+{t:'fill', q:['Tentukan nilai $k$ agar $x=2$ menjadi penyelesaian $kx+3=11$.','Find the value of $k$ so that $x=2$ is a solution of $kx+3=11$.'],rows:[['$k=$',['4']]],
+ sol:SOL([['Substitusikan $x=2$.','Substitute $x=2$.',`2k+3=11`],['Selesaikan untuk $k$.','Solve for $k$.',`2k=8 \\Rightarrow k=4`],['Periksa: $4(2)+3=11$ ✓','Check: $4(2)+3=11$ ✓',``]],['$k=4$','$k=4$'])},
+{t:'tf', q:['Tentukan benar atau salah.','Decide true or false.'],items:[[['$4x-2(2x+1)=-2$ memiliki tak hingga banyak penyelesaian.','$4x-2(2x+1)=-2$ has infinitely many solutions.'],true],[['$4x-2(2x+1)=2$ memiliki tepat satu penyelesaian.','$4x-2(2x+1)=2$ has exactly one solution.'],false]],
+ sol:SOL([['Jabarkan ruas kiri.','Expand the left side.',`4x-4x-2=-2`],['Diperoleh $-2=-2$, selalu benar → tak hingga banyak. <b>Benar</b>.','We get $-2=-2$, always true → infinitely many. <b>True</b>.',``],['Untuk ruas kanan 2: $-2=2$ salah → tidak ada penyelesaian. <b>Salah</b>.','With right side 2: $-2=2$ is false → no solution. <b>False</b>.',`-2=2`]])},
+{t:'cb', q:['Persamaan mana saja yang <b>tidak memiliki</b> penyelesaian?','Which equations have <b>no</b> solution?'],
+ opts:[['$2(x+3)=2x+5$',true],['$3x-1=3(x+1)$',true],['$5x=5x$',false],['$x+1=2x+1$',false],['$4-x=-(x-4)$',false]],
+ sol:SOL([['Sederhanakan setiap persamaan.','Simplify each equation.',`2x+6=2x+5 \\Rightarrow 6=5\\ (\\text{salah/false})`],['','',`3x-1=3x+3 \\Rightarrow -1=3\\ (\\text{salah/false})`],['Yang lain punya penyelesaian:','The others have solutions:',`5x=5x\\ (\\text{semua/all } x) \\qquad x+1=2x+1\\Rightarrow x=0 \\qquad 4-x=-x+4\\ (\\text{semua/all } x)`]],['$2(x+3)=2x+5$ dan $3x-1=3(x+1)$','$2(x+3)=2x+5$ and $3x-1=3(x+1)$'])},
+{t:'pair', q:['Pasangkan persamaan dengan penyelesaiannya.','Match each equation with its solution.'],
+ pairs:[['$\\frac{x}{2}=\\frac{x+3}{5}$','$x=2$'],['$0{,}6x-1=0{,}1x+1{,}5$','$x=5$'],['$2(3-x)=x-3$','$x=3$'],['$\\frac{2x+1}{3}=x-3$','$x=10$'],['$-3(x+2)=x+6$','$x=-3$']],
+ sol:SOL([['Kali silang.','Cross multiply.',`5x=2(x+3) \\Rightarrow 3x=6 \\Rightarrow x=2`],['Kali 10.','Multiply by 10.',`6x-10=x+15 \\Rightarrow 5x=25 \\Rightarrow x=5`],['Jabarkan.','Expand.',`6-2x=x-3 \\Rightarrow 9=3x \\Rightarrow x=3`],['Kali 3.','Multiply by 3.',`2x+1=3x-9 \\Rightarrow x=10`],['Jabarkan.','Expand.',`-3x-6=x+6 \\Rightarrow -12=4x \\Rightarrow x=-3`]])},
+{t:'mc', q:['Dani menyelesaikan $5-2(x+1)=9$ seperti berikut:<br>Langkah 1: $5-2x+2=9$<br>Langkah 2: $7-2x=9$<br>Langkah 3: $-2x=2$<br>Langkah 4: $x=-1$<br>Di mana kesalahan Dani?','Dani solved $5-2(x+1)=9$ as follows:<br>Step 1: $5-2x+2=9$<br>Step 2: $7-2x=9$<br>Step 3: $-2x=2$<br>Step 4: $x=-1$<br>Where is Dani\'s mistake?'],
+ opts:[['Langkah 1: $-2\\times 1$ seharusnya $-2$, bukan $+2$','Step 1: $-2\\times 1$ should be $-2$, not $+2$'],['Langkah 2: $5+2$ seharusnya 3','Step 2: $5+2$ should be 3'],['Langkah 3: seharusnya $-2x=16$','Step 3: it should be $-2x=16$'],['Tidak ada kesalahan','There is no mistake']],
+ sol:SOL([['Penjabaran yang benar: $-2$ dikalikan ke $x$ dan ke $+1$.','The correct expansion: $-2$ multiplies $x$ and $+1$.',`5-2x-2=9`],['Lanjutkan dengan benar.','Continue correctly.',`3-2x=9 \\Rightarrow -2x=6 \\Rightarrow x=-3`],['Periksa.','Check.',`5-2(-2)=5+4=9\\ \\checkmark`],['Kesalahan ada di Langkah 1. Langkah 2–4 Dani benar secara hitungan, tetapi memakai hasil yang salah.','The mistake is in Step 1. Dani\'s Steps 2–4 are computed correctly, but use a wrong result.',``]],['Langkah 1; jawaban benar $x=-3$','Step 1; the correct answer is $x=-3$'])},
+{t:'fill', q:['Persamaan $\\frac{x+a}{3}=4$ memiliki penyelesaian $x=5$. Tentukan nilai $a$.','The equation $\\frac{x+a}{3}=4$ has the solution $x=5$. Find the value of $a$.'],rows:[['$a=$',['7']]],
+ sol:SOL([['Substitusikan $x=5$.','Substitute $x=5$.',`\\frac{5+a}{3}=4`],['Kali 3.','Multiply by 3.',`5+a=12`],['Kurangi 5.','Subtract 5.',`a=7`]],['$a=7$','$a=7$'])},
+{t:'sort', q:['Urutkan persamaan berdasarkan nilai penyelesaiannya, dari <b>terkecil</b> (atas) ke <b>terbesar</b> (bawah).','Sort the equations by their solution, from <b>smallest</b> (top) to <b>largest</b> (bottom).'],
+ items:['$2x+7=1$','$\\frac{x}{5}=-\\frac{2}{5}$','$4(x+1)=4$','$3x-2=x+4$','$\\frac{x-1}{2}=4$'],
+ sol:SOL([['Selesaikan masing-masing.','Solve each one.',`2x=-6\\Rightarrow x=-3 \\qquad x=-2 \\qquad x+1=1\\Rightarrow x=0`],['','',`2x=6\\Rightarrow x=3 \\qquad x-1=8\\Rightarrow x=9`],['Urutan.','Order.',`-3<-2<0<3<9`]])},
+{t:'dd', q:['Timbangan di bawah seimbang. Lengkapi penyelesaiannya.','The scale below is balanced. Complete the solution.'],
+ fig:scaleSVG({x:5,k:[3]},{x:2,k:[12]},'5x + 3 = 2x + 12'),bank:['$3x$','$7x$','$9$','$15$','$3$','$5$'],
+ lines:[[['Ambil $2x$ dari kedua piring:','Remove $2x$ from both pans:'],0,'$+3=12$'],[['Ambil 3 dari kedua piring:','Remove 3 from both pans:'],'$3x=$',1],['$x=$',2]],ans:['$3x$','$9$','$3$'],
+ sol:SOL([['Persamaan dari timbangan.','The equation from the scale.',`5x+3=2x+12`],['Ambil 2 kotak dari setiap piring.','Remove 2 boxes from each pan.',`3x+3=12`],['Ambil beban 3 dari setiap piring.','Remove a weight of 3 from each pan.',`3x=9`],['Bagi 3.','Divide by 3.',`x=3`],['Periksa.','Check.',`5(3)+3=18,\\quad 2(3)+12=18\\ \\checkmark`]],['$3x$, $9$, $x=3$','$3x$, $9$, $x=3$'])},
+{t:'mc', q:['Sebuah persegi bersisi $x$ cm dan sebuah segitiga sama sisi bersisi $(x+2)$ cm memiliki keliling yang sama. Keliling masing-masing bangun adalah …','A square with side $x$ cm and an equilateral triangle with side $(x+2)$ cm have the same perimeter. The perimeter of each shape is …'],
+ fig:sqTriSVG(),opts:['24 cm','6 cm','18 cm','32 cm'],
+ sol:SOL([['Keliling persegi $=4x$; keliling segitiga sama sisi $=3(x+2)$.','Square perimeter $=4x$; equilateral triangle perimeter $=3(x+2)$.',`4x=3(x+2)`],['Jabarkan dan selesaikan.','Expand and solve.',`4x=3x+6 \\Rightarrow x=6`],['Keliling $=4(6)=24$ cm. Periksa: $3(6+2)=24$ ✓','Perimeter $=4(6)=24$ cm. Check: $3(6+2)=24$ ✓',``],['Hati-hati: 6 adalah nilai $x$, sedangkan yang ditanya keliling.','Careful: 6 is the value of $x$, but the question asks for the perimeter.',``]],['24 cm','24 cm'])}
+]}
+];
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+{
+const TYPES={mc:['Pilihan Ganda','Multiple Choice'],cb:['Pilihan Ganda Kompleks','Multiple Response'],fill:['Isian Singkat','Fill in the Blank'],tf:['Benar atau Salah','True or False'],sort:['Mengurutkan','Sorting'],pair:['Menjodohkan','Matching'],dd:['Seret dan Letakkan','Drag and Drop']};
+const INSTR={mc:['Pilih satu jawaban yang benar.','Choose one correct answer.'],cb:['Pilih SEMUA jawaban yang benar (bisa lebih dari satu).','Select ALL correct answers (there may be more than one).'],fill:['Ketik jawabanmu di kotak. Gunakan tanda minus (-) untuk bilangan negatif dan garis miring (/) untuk pecahan, misalnya -3 atau 5/2.','Type your answer in the box. Use a minus sign (-) for negative numbers and a slash (/) for fractions, e.g. -3 or 5/2.'],tf:['Tentukan apakah setiap pernyataan Benar atau Salah.','Decide whether each statement is True or False.'],sort:['Seret kartu (atau pakai tombol ▲▼) sampai urutannya benar.','Drag the cards (or use the ▲▼ buttons) until the order is correct.'],pair:['Pilih huruf pasangan yang tepat untuk setiap item di kiri.','Choose the matching letter for each item on the left.'],dd:['Seret kartu ke kotak kosong, atau klik kartu lalu klik kotak. Klik kotak yang terisi untuk mengosongkannya.','Drag a card into an empty box, or click a card then click a box. Click a filled box to clear it.']};
+const NAVGROUPS={lesson:['Alur Pembelajaran','Lesson Flow'],task:['Tugas','Tasks']};
+const done={};
+let cur=0,uidN=0;
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function shuffleDiff(a){if(a.length<2)return a.slice();let s;let n=0;do{s=shuffle(a);n++;}while(s.every((v,i)=>v===a[i])&&n<20);return s;}
+function rm(el){if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});}
+function num(s){s=String(s).trim().toLowerCase().replace(/−/g,'-').replace(/rp/g,'').replace(/\s+/g,'').replace(/^x=/,'');
+  if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');s=s.replace(',', '.');
+  let m=s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);if(m){const d=parseFloat(m[2]);return d===0?NaN:parseFloat(m[1])/d;}
+  if(/^-?\d+(\.\d+)?$/.test(s))return parseFloat(s);if(/^-?\.\d+$/.test(s))return parseFloat(s);return NaN;}
+function same(u,ans){const a=num(u);return ans.some(v=>{const b=num(v);if(!isNaN(a)&&!isNaN(b))return Math.abs(a-b)<1e-9;return String(u).trim().toLowerCase().replace(/\s+/g,'')===String(v).toLowerCase().replace(/\s+/g,'');});}
+
+function build(q,body,uid){
+  const T=q.t;
+  if(T==='mc'){
+    const ord=shuffle(q.opts.map((_,i)=>i));
+    body.innerHTML='<div class="opts">'+ord.map(i=>'<label class="opt"><input type="radio" name="'+uid+'" value="'+i+'"><span class="otx">'+bi(q.opts[i])+'</span></label>').join('')+'</div>';
+    return()=>{body.querySelectorAll('.opt').forEach(l=>l.classList.remove('ok','bad'));const s=body.querySelector('input:checked');if(!s)return{none:1};const lab=s.closest('.opt');if(+s.value===0){lab.classList.add('ok');return{ok:1};}lab.classList.add('bad');return{ok:0};};
+  }
+  if(T==='cb'){
+    const ord=shuffle(q.opts.map((_,i)=>i));
+    body.innerHTML='<div class="opts">'+ord.map(i=>'<label class="opt"><input type="checkbox" value="'+i+'"><span class="otx">'+bi(q.opts[i][0])+'</span></label>').join('')+'</div>';
+    return()=>{let any=0,good=0,right=0,tot=q.opts.filter(o=>o[1]).length,wrong=0;body.querySelectorAll('.opt').forEach(l=>{l.classList.remove('ok','bad');const c=l.querySelector('input');const isC=q.opts[+c.value][1];if(c.checked){any=1;if(isC){l.classList.add('ok');right++;}else{l.classList.add('bad');wrong++;}}});if(!any)return{none:1};return{ok:right===tot&&wrong===0,score:[right,tot],wrong};};
+  }
+  if(T==='tf'){
+    const ord=shuffle(q.items.map((_,i)=>i));
+    body.innerHTML=ord.map(i=>'<div class="tfrow" data-i="'+i+'"><div>'+bi(q.items[i][0])+'</div><div class="tfb"><label><input type="radio" name="'+uid+'_'+i+'" value="1">'+bin(['Benar','True'])+'</label><label><input type="radio" name="'+uid+'_'+i+'" value="0">'+bin(['Salah','False'])+'</label></div></div>').join('');
+    return()=>{let n=0,c=0,ans=0;body.querySelectorAll('.tfrow').forEach(r=>{r.classList.remove('ok','bad');n++;const s=r.querySelector('input:checked');if(!s)return;ans++;const v=s.value==='1';if(v===q.items[+r.dataset.i][1]){c++;r.classList.add('ok');}else r.classList.add('bad');});if(!ans)return{none:1};return{ok:c===n,score:[c,n]};};
+  }
+  if(T==='fill'){
+    body.innerHTML=q.rows.map((r,i)=>'<div class="frow"><span>'+bi(r[0])+'</span><input type="text" inputmode="text" autocomplete="off" data-i="'+i+'" aria-label="jawaban '+(i+1)+'"><span>'+bi(r[2]||'')+'</span></div>').join('');
+    body.querySelectorAll('input').forEach(inp=>inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();body.parentNode.querySelector('.chk').click();}}));
+    return()=>{let n=0,c=0,any=0;body.querySelectorAll('input').forEach(inp=>{inp.classList.remove('ok','bad');n++;if(inp.value.trim()==='')return;any=1;if(same(inp.value,q.rows[+inp.dataset.i][1])){c++;inp.classList.add('ok');}else inp.classList.add('bad');});if(!any)return{none:1};return{ok:c===n,score:[c,n]};};
+  }
+  if(T==='sort'){
+    const ord=shuffleDiff(q.items.map((_,i)=>i));
+    body.innerHTML='<ul class="sortl">'+ord.map(i=>'<li draggable="true" data-i="'+i+'"><span class="hd">⠿</span><span class="tx">'+bi(q.items[i])+'</span><span class="mv"><button type="button" class="up" aria-label="naik">▲</button><button type="button" class="dn" aria-label="turun">▼</button></span></li>').join('')+'</ul>';
+    const ul=body.querySelector('ul');let dragEl=null;
+    ul.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const li=b.closest('li');if(b.classList.contains('up')&&li.previousElementSibling)ul.insertBefore(li,li.previousElementSibling);if(b.classList.contains('dn')&&li.nextElementSibling)ul.insertBefore(li.nextElementSibling,li);ul.querySelectorAll('li').forEach(x=>x.classList.remove('ok','bad'));});
+    ul.addEventListener('dragstart',e=>{dragEl=e.target.closest('li');if(!dragEl)return;dragEl.classList.add('drag');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain','s');}catch(_){}});
+    ul.addEventListener('dragend',()=>{if(dragEl)dragEl.classList.remove('drag');dragEl=null;});
+    ul.addEventListener('dragover',e=>{e.preventDefault();const li=e.target.closest('li');if(!li||!dragEl||li===dragEl)return;const r=li.getBoundingClientRect();ul.insertBefore(dragEl,(e.clientY-r.top)>r.height/2?li.nextSibling:li);});
+    ul.addEventListener('drop',e=>e.preventDefault());
+    return()=>{let c=0;const lis=[...ul.querySelectorAll('li')];lis.forEach((li,k)=>{li.classList.remove('ok','bad');if(+li.dataset.i===k){c++;li.classList.add('ok');}else li.classList.add('bad');});return{ok:c===lis.length,score:[c,lis.length]};};
+  }
+  if(T==='pair'){
+    const L='ABCDEFGH';const rord=shuffle(q.pairs.map((_,i)=>i));const lord=shuffle(q.pairs.map((_,i)=>i));
+    body.innerHTML='<div class="pairg"><div class="pl">'+lord.map(i=>'<div class="prow" data-i="'+i+'"><span class="tx">'+bi(q.pairs[i][0])+'</span><select aria-label="pasangan"><option value="">—</option>'+rord.map((_,k)=>'<option value="'+k+'">'+L[k]+'</option>').join('')+'</select></div>').join('')+'</div><div class="pr">'+rord.map((i,k)=>'<div class="rcard"><span class="lt">'+L[k]+'</span>'+bi(q.pairs[i][1])+'</div>').join('')+'</div></div>';
+    return()=>{let c=0,n=0,any=0;body.querySelectorAll('.prow').forEach(r=>{r.classList.remove('ok','bad');n++;const v=r.querySelector('select').value;if(v==='')return;any=1;if(rord[+v]===+r.dataset.i){c++;r.classList.add('ok');}else r.classList.add('bad');});if(!any)return{none:1};return{ok:c===n,score:[c,n]};};
+  }
+  if(T==='dd'){
+    const bord=shuffle(q.bank.map((_,i)=>i));let sel=null;
+    body.innerHTML='<div class="bank">'+bord.map(i=>'<span class="chip" draggable="true" data-v="'+i+'" tabindex="0">'+q.bank[i]+'</span>').join('')+'</div>'+q.lines.map(line=>'<div class="ddline">'+line.map(s=>typeof s==='number'?'<span class="slot" data-s="'+s+'" tabindex="0" aria-label="kotak '+(s+1)+'"></span>':'<span>'+bi(s)+'</span>').join('')+'</div>').join('');
+    const fillSlot=(sl,v)=>{sl.dataset.v=v;sl.innerHTML=q.bank[v];sl.classList.remove('ok','bad');rm(sl);};
+    body.querySelectorAll('.chip').forEach(ch=>{
+      ch.addEventListener('dragstart',e=>{try{e.dataTransfer.setData('text/plain',ch.dataset.v);}catch(_){}});
+      const pick=()=>{if(sel===ch){ch.classList.remove('sel');sel=null;return;}body.querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));ch.classList.add('sel');sel=ch;};
+      ch.addEventListener('click',pick);ch.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+    });
+    body.querySelectorAll('.slot').forEach(sl=>{
+      sl.addEventListener('dragover',e=>{e.preventDefault();sl.classList.add('over');});
+      sl.addEventListener('dragleave',()=>sl.classList.remove('over'));
+      sl.addEventListener('drop',e=>{e.preventDefault();sl.classList.remove('over');const v=e.dataTransfer.getData('text/plain');if(v!=='')fillSlot(sl,+v);});
+      const act=()=>{if(sel){fillSlot(sl,+sel.dataset.v);sel.classList.remove('sel');sel=null;}else{delete sl.dataset.v;sl.innerHTML='';sl.classList.remove('ok','bad');}};
+      sl.addEventListener('click',act);sl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act();}});
+    });
+    return()=>{let c=0,n=0,any=0;body.querySelectorAll('.slot').forEach(sl=>{sl.classList.remove('ok','bad');n++;if(sl.dataset.v===undefined)return;any=1;if(q.bank[+sl.dataset.v]===q.ans[+sl.dataset.s]){c++;sl.classList.add('ok');}else sl.classList.add('bad');});if(!any)return{none:1};return{ok:c===n,score:[c,n]};};
+  }
+}
+
+function renderQ(q,label,key,secId){
+  const el=document.createElement('div');el.className='q';const uid='q'+(uidN++);
+  el.innerHTML='<div class="q-head"><span class="q-num">'+bin(label)+'</span><span class="q-type">'+bin(TYPES[q.t])+'</span></div><div class="q-text">'+bi(q.q)+'</div>'+(q.fig?'<div class="fig">'+q.fig+'</div>':'')+'<div class="q-ins">ℹ️ '+bi(INSTR[q.t])+'</div><div class="q-body"></div><div class="q-actions"><button class="btn chk" type="button">✔ '+bin(['Periksa','Check'])+'</button><button class="btn sec rst" type="button">↻ '+bin(['Acak Ulang','Reshuffle'])+'</button></div><div class="fb" aria-live="polite"></div>'+(q.hint?'<details class="hint"><summary>'+bin(['Petunjuk','Hint'])+'</summary><div class="sol-body">'+bi(q.hint)+'</div></details>':'')+'<details class="sol"><summary>'+bin(['Lihat Pembahasan','Show Solution'])+'</summary><div class="sol-body">'+q.sol+'</div></details>';
+  const body=el.querySelector('.q-body'),fb=el.querySelector('.fb');
+  let check=build(q,body,uid);
+  if(done[secId]&&done[secId].has(key))el.classList.add('solved');
+  el.querySelector('.chk').addEventListener('click',()=>{
+    const r=check();fb.className='fb';
+    if(r.none){fb.classList.add('neu');fb.innerHTML=bi(['⚠️ Kamu belum menjawab.','⚠️ You have not answered yet.']);return;}
+    if(r.ok){fb.classList.add('good');fb.innerHTML=bi(['🎉 Benar! Kerja bagus.','🎉 Correct! Great job.']);el.classList.add('solved');(done[secId]=done[secId]||new Set()).add(key);navProg();}
+    else{fb.classList.add('no');const sc=r.score?(' ('+r.score[0]+'/'+r.score[1]+')'):'';fb.innerHTML=bi(['❌ Belum tepat'+sc+'. Perbaiki yang berwarna merah, lalu periksa lagi, atau buka pembahasan.','❌ Not quite'+sc+'. Fix the parts marked red and check again, or open the solution.']);}
+  });
+  el.querySelector('.rst').addEventListener('click',()=>{check=build(q,body,uid);fb.className='fb';fb.innerHTML='';rm(body);});
+  rm(el);return el;
+}
+
+const nav=document.getElementById('nav'),main=document.getElementById('main');
+function totalQ(s){return (s.ex||[]).length+((s.exit||[]).length);}
+function navProg(){nav.querySelectorAll('button').forEach((b,i)=>{const s=SECTIONS[i];const n=totalQ(s);const d=done[s.id]?done[s.id].size:0;const p=b.querySelector('.prog');if(p){p.textContent=d+'/'+n;p.classList.toggle('full',d===n&&n>0);}});}
+function drawNav(){
+  let h='',g='';
+  SECTIONS.forEach((s,i)=>{const grp=s.task?'task':'lesson';if(grp!==g){g=grp;h+='<div class="grp">'+bin(NAVGROUPS[grp])+'</div>';}
+    h+='<button type="button" data-i="'+i+'" class="'+(i===cur?'on':'')+'"><span class="ic">'+s.icon+'</span><span class="lb">'+(s.time?'<span class="tm">'+s.time+'</span>':'')+bi(s.nav)+'</span><span class="prog">0/'+totalQ(s)+'</span></button>';});
+  nav.innerHTML=h;nav.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.i)));navProg();
+}
+function go(i){
+  cur=i;const s=SECTIONS[i];
+  nav.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===i));
+  let h='<div class="sec-head"><div>'+(s.time?'<span class="time">⏱ '+s.time+'</span>':'<span class="time">📝 '+bin(['10 soal','10 questions'])+'</span>')+'<h2>'+bi(s.title)+'</h2></div><div class="big" aria-hidden="true">'+s.icon+'</div></div>';
+  if(s.explain)h+=s.task?'<div class="card">'+DX(['📘 Ringkasan Konsep (klik untuk membuka)','📘 Concept Recap (click to open)'],s.explain)+'</div>':'<div class="card">'+s.explain+'</div>';
+  main.innerHTML=h;
+  const exWrap=document.createElement('div');
+  if(s.ex&&s.ex.length){exWrap.innerHTML='<div class="exh"><span style="font-size:28px">'+(s.task?'📝':'🎯')+'</span><h3>'+bi(s.task?['Soal Tugas','Task Questions']:['Latihan','Exercises'])+'</h3></div>';
+    s.ex.forEach((q,k)=>exWrap.appendChild(renderQ(q,s.task?['Soal '+(k+1),'Question '+(k+1)]:['Latihan '+(k+1),'Exercise '+(k+1)],k,s.id)));}
+  main.appendChild(exWrap);
+  if(s.after){const a=document.createElement('div');a.innerHTML=s.after;main.appendChild(a);}
+  if(s.exit){const ew=document.createElement('div');ew.innerHTML='<div class="exh"><span style="font-size:28px">🎟️</span><h3>'+bi(['Exit Ticket','Exit Ticket'])+'</h3></div><div class="card" style="margin-bottom:12px">'+bi(['Jawab 3 soal berikut secara mandiri dalam 3 menit sebelum kelas berakhir.','Answer the following 3 questions independently within 3 minutes before class ends.'])+'</div>';s.exit.forEach((q,k)=>ew.appendChild(renderQ(q,['Tiket '+(k+1),'Ticket '+(k+1)],100+k,s.id)));main.appendChild(ew);}
+  if(s.end){const e=document.createElement('div');e.innerHTML=s.end;main.appendChild(e);}
+  const pg=document.createElement('div');pg.className='pager';
+  pg.innerHTML=(i>0?'<button class="btn sec" type="button" id="prv">← '+bin(['Sebelumnya','Previous'])+'</button>':'<span></span>')+(i<SECTIONS.length-1?'<button class="btn" type="button" id="nxt">'+bin(['Berikutnya','Next'])+' →</button>':'');
+  main.appendChild(pg);
+  const pv=pg.querySelector('#prv'),nx=pg.querySelector('#nxt');if(pv)pv.onclick=()=>go(i-1);if(nx)nx.onclick=()=>go(i+1);
+  rm(main);window.scrollTo({top:0});
+  try{history.replaceState(null,'','#'+s.id);}catch(_){}
+}
+const enBtn=document.getElementById('enBtn');
+enBtn.addEventListener('click',()=>{const off=document.body.classList.toggle('no-en');enBtn.textContent='🌐 English: '+(off?'OFF':'ON');enBtn.setAttribute('aria-pressed',String(!off));});
+const md=document.getElementById('rules');
+document.getElementById('rulesBtn').addEventListener('click',()=>{md.classList.add('open');document.getElementById('rulesX').focus();});
+document.getElementById('rulesX').addEventListener('click',()=>md.classList.remove('open'));
+md.addEventListener('click',e=>{if(e.target===md)md.classList.remove('open');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')md.classList.remove('open');});
+drawNav();
+const hi=SECTIONS.findIndex(s=>'#'+s.id===location.hash);
+go(hi>=0?hi:0);
+window.__PLSV={SECTIONS,go,num,same};
+}
+</script>
+</body>
+</html>
